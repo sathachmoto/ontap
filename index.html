@@ -1,0 +1,2654 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Trắc Nghiệm Lịch Sử Đảng Việt Nam (Chương 2 & 3 | 105 Câu Hỏi)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            partyRed: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              200: '#fecaca',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#B91C1C',
+              800: '#991B1B',
+              900: '#7f1d1d',
+              950: '#450a0a',
+            },
+            partyGold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#b45309',
+            },
+            creamBg: '#FAF8F5',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Thanh cuộn tinh tế */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5f2eb;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d6cfc2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b8afa0;
+    }
+
+    /* Ẩn thanh cuộn ngang cho Pill Tabs trên mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Loại bỏ hiệu ứng hover dính trên màn hình cảm ứng */
+    @media (hover: hover) {
+      .option-btn-interactive:hover {
+        border-color: #fca5a5;
+        background-color: #fafaf9;
+      }
+      .option-btn-interactive:hover .option-letter-badge {
+        background-color: #fee2e2;
+        color: #991b1b;
+      }
+    }
+
+    /* Safe area cho thiết bị tai thỏ / thanh điều hướng cử chỉ */
+    .safe-bottom-bar {
+      padding-bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px));
+    }
+    .safe-bottom-sheet {
+      padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    }
+    .main-mobile-pad {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 1024px) {
+      .main-mobile-pad {
+        padding-bottom: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-creamBg text-slate-800 font-sans antialiased min-h-screen flex flex-col select-none sm:select-auto">
+
+  <!-- Hộp thông báo Toast thay thế alert/confirm -->
+  <div id="toast-container" class="fixed top-16 md:top-4 right-3 left-3 md:left-auto md:right-4 z-50 flex flex-col gap-2 md:max-w-sm pointer-events-none"></div>
+
+  <!-- Modal xác nhận thao tác -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6 border border-stone-200 transform transition-all">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-partyRed-100 text-partyRed-700 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 id="modal-title" class="text-base sm:text-lg font-bold text-slate-900">Xác nhận thao tác</h3>
+      </div>
+      <p id="modal-message" class="text-slate-600 text-sm leading-relaxed mb-5">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="modal-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-stone-100 active:bg-stone-200 transition cursor-pointer">
+          Hủy bỏ
+        </button>
+        <button id="modal-confirm-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-partyRed-700 active:bg-partyRed-800 shadow-sm transition cursor-pointer">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thanh tiêu đề trang trọng (Siêu gọn trên Mobile, đầy đủ trên Desktop) -->
+  <header class="bg-gradient-to-r from-partyRed-900 via-partyRed-800 to-partyRed-700 text-white shadow-md border-b-2 md:border-b-4 border-partyGold-500 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 md:py-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Logo & Tiêu đề -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 md:w-11 md:h-11 rounded-xl bg-partyGold-500 text-partyRed-950 flex items-center justify-center shadow-sm shrink-0 font-extrabold text-lg md:text-2xl border border-partyGold-300">
+            ★
+          </div>
+          <div class="min-w-0">
+            <div class="hidden md:flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-partyGold-500/20 text-partyGold-300 border border-partyGold-400/40 px-2 py-0.5 rounded-md">
+                Học phần Lịch sử Đảng CSVN
+              </span>
+              <span id="header-subtitle-period" class="text-xs font-medium text-partyRed-100">Giai đoạn 1945 – 2026</span>
+            </div>
+            <h1 class="text-sm sm:text-base md:text-xl font-extrabold tracking-tight text-white truncate">
+              Trắc Nghiệm Lịch Sử Đảng
+            </h1>
+            <p id="mobile-header-subtitle" class="md:hidden text-[11px] font-medium text-partyGold-200 truncate">
+              Tổng hợp Chương 2 & 3 (105 câu)
+            </p>
+          </div>
+        </div>
+
+        <!-- Công cụ nhanh bên phải: Đồng hồ, Nút cài đặt nhanh Mobile & Tải offline Desktop -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Đồng hồ đếm thời gian (chỉ hiện ở chế độ Thi thử) -->
+          <div id="timer-badge" class="hidden items-center gap-1.5 bg-partyRed-950/80 border border-partyGold-400/50 px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-xl text-partyGold-300 font-mono font-bold text-xs md:text-sm shadow-inner">
+            <svg class="w-3.5 h-3.5 md:w-4 md:h-4 text-partyGold-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-display">00:00</span>
+          </div>
+
+          <!-- Nút Tải offline gọn trên Mobile -->
+          <button id="export-html-mobile-btn" type="button" title="Tải file HTML học offline" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-partyGold-500 text-partyRed-950 active:scale-95 transition shadow-xs cursor-pointer" aria-label="Tải file HTML học offline">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </button>
+
+          <!-- Nút mở Menu tiện ích nhanh trên Mobile -->
+          <div class="relative md:hidden">
+            <button id="mobile-tools-toggle-btn" type="button" class="inline-flex items-center gap-1 px-2.5 h-9 rounded-xl bg-partyRed-950/60 border border-partyGold-400/40 text-partyGold-200 text-xs font-bold active:scale-95 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+              </svg>
+              <span>Tùy chọn</span>
+            </button>
+
+            <!-- Dropdown Tùy chọn nhanh trên Mobile -->
+            <div id="mobile-tools-menu" class="hidden absolute right-0 mt-2 w-64 bg-white text-slate-800 rounded-2xl shadow-2xl border border-stone-200 p-3.5 z-50">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Chế độ làm bài</div>
+              <div class="grid grid-cols-2 gap-1.5 mb-3">
+                <button id="mobile-mode-practice-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-partyRed-700 text-white text-center cursor-pointer">
+                  Luyện tập
+                </button>
+                <button id="mobile-mode-exam-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-stone-100 text-slate-700 text-center cursor-pointer">
+                  Thi thử
+                </button>
+              </div>
+
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Xáo trộn & Đặt lại</div>
+              <div class="flex flex-col gap-2 mb-3">
+                <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <span>Trộn thứ tự câu hỏi</span>
+                  <input type="checkbox" id="mobile-shuffle-questions-cb" class="w-4 h-4 accent-partyRed-700 rounded" />
+                </label>
+                <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <span>Trộn đáp án A/B/C/D</span>
+                  <input type="checkbox" id="mobile-shuffle-options-cb" class="w-4 h-4 accent-partyRed-700 rounded" />
+                </label>
+              </div>
+
+              <button id="mobile-reset-quiz-btn" type="button" class="w-full py-2.5 px-3 rounded-xl text-xs font-bold text-partyRed-700 bg-partyRed-50 border border-partyRed-200 flex items-center justify-center gap-1.5 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Làm mới chuyên đề này</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Nút xuất file HTML offline (Desktop) -->
+          <button id="export-html-btn" type="button" title="Đóng gói toàn bộ website kèm 105 câu hỏi để học không cần mạng" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-partyGold-500 text-partyRed-950 hover:bg-partyGold-400 active:scale-[0.99] transition shadow-sm cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Tải file HTML học offline</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Thanh chọn Chuyên đề dạng Pill Tabs vuốt ngang mượt mà trên Mobile & Thanh điều khiển Desktop -->
+  <section class="bg-white border-b border-stone-200 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 md:py-3.5 flex flex-col gap-3">
+      
+      <!-- Hàng 1: Pill Tabs vuốt ngang 1 hàng duy nhất trên Mobile -->
+      <div class="flex items-center gap-2 md:pb-3 md:border-b md:border-stone-100">
+        <span class="hidden md:flex text-xs font-extrabold uppercase tracking-wider text-partyRed-800 items-center gap-1.5 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-partyGold-500 inline-block"></span>
+          Chọn chuyên đề:
+        </span>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full py-0.5">
+          <button id="topic-ch2-btn" type="button" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full md:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer border border-stone-200 bg-stone-50 text-slate-700">
+            <span>Chương 2: 47 câu</span>
+            <span class="hidden sm:inline text-[11px] opacity-80">(1945–1975)</span>
+          </button>
+          <button id="topic-ch3-btn" type="button" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full md:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer border border-stone-200 bg-stone-50 text-slate-700">
+            <span>Chương 3: 58 câu</span>
+            <span class="hidden sm:inline text-[11px] opacity-80">(1975–2026)</span>
+          </button>
+          <button id="topic-all-btn" type="button" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full md:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer border border-partyRed-700 bg-partyRed-700 text-white shadow-xs">
+            <span>Tổng hợp: 105 câu</span>
+            <span class="hidden sm:inline text-[11px] opacity-90">(Chương 2 & 3)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hàng 2 (Chỉ hiện trên Desktop >= 768px; trên Mobile đã gom gọn vào nút Tùy chọn trên Header) -->
+      <div class="hidden md:flex lg:items-center lg:justify-between gap-3">
+        <!-- Chuyển đổi chế độ -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Chế độ:</span>
+          <button id="mode-practice-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer bg-partyRed-700 text-white shadow-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <span>Luyện tập từng câu</span>
+          </button>
+          <button id="mode-exam-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer bg-stone-100 text-slate-700 hover:bg-stone-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            <span>Thi thử tính giờ</span>
+          </button>
+        </div>
+
+        <!-- Tùy chọn xáo trộn & làm mới -->
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200/70 cursor-pointer text-xs sm:text-sm font-medium text-slate-700 select-none transition">
+            <input type="checkbox" id="shuffle-questions-cb" class="w-4 h-4 accent-partyRed-700 rounded cursor-pointer" />
+            <span>Trộn câu hỏi</span>
+          </label>
+
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200/70 cursor-pointer text-xs sm:text-sm font-medium text-slate-700 select-none transition">
+            <input type="checkbox" id="shuffle-options-cb" class="w-4 h-4 accent-partyRed-700 rounded cursor-pointer" />
+            <span>Trộn đáp án A/B/C/D</span>
+          </label>
+
+          <button id="reset-quiz-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-partyRed-700 bg-partyRed-50 hover:bg-partyRed-100 border border-partyRed-200 transition inline-flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Làm mới bộ đề</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nội dung chính (có padding đáy trên mobile để không bị thanh điều hướng đáy che) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 pt-3.5 md:pt-6 main-mobile-pad">
+    
+    <!-- Banner kết quả tổng kết sau khi nộp bài (ẩn mặc định) -->
+    <div id="result-banner" class="hidden mb-4 md:mb-6 bg-white rounded-2xl shadow-md border-2 border-partyGold-500 p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
+        <div class="flex items-start sm:items-center gap-3.5 sm:gap-4">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-partyRed-700 to-partyRed-900 text-partyGold-300 flex flex-col items-center justify-center shrink-0 shadow-md border-2 border-partyGold-400">
+            <span class="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-partyGold-200">Điểm số</span>
+            <span id="score-ten" class="text-2xl sm:text-3xl font-extrabold leading-none mt-1">0.00</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Kết quả bài làm</h2>
+              <span id="score-grade-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-partyGold-100 text-partyGold-700">Hoàn thành</span>
+            </div>
+            <p id="score-summary-text" class="text-xs sm:text-sm text-slate-600 mt-1">
+              Bạn trả lời đúng <strong class="text-emerald-700">0/105</strong> câu hỏi.
+            </p>
+            <div class="flex items-center gap-2 flex-wrap mt-2 text-[11px] sm:text-xs font-semibold">
+              <span class="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg border border-emerald-200">
+                ✓ Đúng: <span id="stat-correct">0</span>
+              </span>
+              <span class="inline-flex items-center gap-1 text-rose-700 bg-rose-50 px-2 py-1 rounded-lg border border-rose-200">
+                ✕ Sai: <span id="stat-wrong">0</span>
+              </span>
+              <span class="inline-flex items-center gap-1 text-slate-600 bg-stone-100 px-2 py-1 rounded-lg border border-stone-200">
+                ○ Bỏ qua: <span id="stat-unanswered">0</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nút lọc nhanh câu sai -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <button id="review-wrong-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white active:bg-rose-700 transition shadow-xs flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+            </svg>
+            <span id="review-wrong-label">Ôn tập riêng câu sai (0)</span>
+          </button>
+          <button id="show-all-from-banner-btn" type="button" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-stone-200 text-slate-800 active:bg-stone-300 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>Xem tất cả câu hỏi</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bố cục 2 cột: Thẻ câu hỏi (Trái) & Bảng điều hướng (Phải trên desktop / Bottom Sheet trên mobile) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+      
+      <!-- Cột trái: Khu vực hiển thị câu hỏi -->
+      <div class="lg:col-span-8 flex flex-col gap-3 md:gap-4">
+        
+        <!-- Thanh tiến độ siêu gọn trên Mobile -->
+        <div class="bg-white rounded-2xl px-4 py-3 md:p-4 shadow-2xs border border-stone-200">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-1.5 gap-2">
+            <span class="text-slate-700">
+              Đã làm: <strong id="progress-count" class="text-partyRed-700">0/105</strong> câu
+            </span>
+            <div class="flex items-center gap-2">
+              <span id="filter-status-tag" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-partyGold-100 text-partyGold-700 border border-partyGold-300">
+                Đang lọc
+              </span>
+              <span id="progress-percent" class="text-slate-500 font-bold">0%</span>
+            </div>
+          </div>
+          <div class="w-full h-2 md:h-2.5 bg-stone-100 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-partyRed-700 via-partyRed-600 to-partyGold-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Thẻ câu hỏi chính (Hỗ trợ vuốt ngang trái/phải trên màn hình cảm ứng) -->
+        <article id="question-card" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden touch-pan-y">
+          <!-- Header thẻ câu hỏi -->
+          <div class="bg-stone-50/90 border-b border-stone-200 px-4 sm:px-5 py-3 flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <span id="question-number-badge" class="px-2.5 sm:px-3 py-1 rounded-xl bg-partyRed-700 text-white font-bold text-xs sm:text-sm shadow-2xs">
+                Câu 1 / 105
+              </span>
+              <span id="question-chapter-badge" class="px-2 py-1 rounded-lg bg-partyGold-100 text-partyGold-700 border border-partyGold-300/70 font-bold text-[11px] sm:text-xs">
+                Chương 2
+              </span>
+              <span id="question-orig-id-badge" class="hidden sm:inline-block px-2 py-1 rounded-lg bg-stone-200/70 text-slate-600 font-semibold text-xs">
+                Mã #1
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <!-- Nút gợi ý -->
+              <button id="hint-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 active:bg-amber-100 border border-amber-200 transition inline-flex items-center gap-1 cursor-pointer">
+                <svg class="w-4 h-4 text-partyGold-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Gợi ý</span>
+              </button>
+
+              <!-- Nút đánh dấu phân vân (cờ vàng) -->
+              <button id="flag-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-slate-600 active:bg-amber-100 border border-stone-200 transition inline-flex items-center gap-1 cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+                <span id="flag-btn-text">Cờ vàng</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Nội dung câu hỏi -->
+          <div id="question-body-area" class="p-4 sm:p-6 md:p-7">
+            <h2 id="question-text" class="text-[16px] sm:text-lg md:text-xl font-bold text-slate-900 leading-[1.55] mb-5 sm:mb-6">
+              Đang tải câu hỏi...
+            </h2>
+
+            <!-- Hộp Gợi ý (ẩn mặc định) -->
+            <div id="hint-box" class="hidden mb-4 sm:mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-[13.5px] sm:text-sm leading-relaxed flex items-start gap-2.5">
+              <span class="text-base leading-none mt-0.5">💡</span>
+              <div>
+                <span class="font-bold text-partyGold-700">Gợi ý ghi nhớ: </span>
+                <span id="hint-text"></span>
+              </div>
+            </div>
+
+            <!-- Danh sách 4 đáp án A, B, C, D (Tối ưu vùng chạm >= 52px) -->
+            <div id="options-container" class="flex flex-col gap-2.5 sm:gap-3">
+              <!-- Các nút đáp án sẽ được render bằng JS -->
+            </div>
+
+            <!-- Khung giải thích chi tiết -->
+            <div id="explanation-box" class="hidden mt-5 sm:mt-6 p-4 sm:p-5 rounded-2xl border transition-all">
+              <div class="flex items-start gap-3">
+                <div id="explanation-icon" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center shrink-0 font-bold text-sm sm:text-base mt-0.5">
+                  ✓
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h4 id="explanation-title" class="font-bold text-sm sm:text-base leading-snug">Chính xác!</h4>
+                  <p id="explanation-text" class="text-[13.5px] sm:text-sm text-slate-700 mt-1.5 leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gợi ý cử chỉ vuốt nhẹ trên Mobile -->
+            <p class="lg:hidden text-[11px] text-center text-slate-400 mt-4">
+              Mẹo: Vuốt sang trái hoặc phải trên thẻ để chuyển câu nhanh
+            </p>
+          </div>
+
+          <!-- Trạng thái trống khi lọc không có câu nào -->
+          <div id="empty-filter-state" class="hidden p-8 sm:p-10 text-center">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-stone-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl sm:text-2xl">
+              🔍
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-1">Không có câu hỏi nào trong mục lọc này</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mb-4">Bạn có thể chuyển sang bộ lọc "Tất cả" để tiếp tục ôn tập.</p>
+            <button id="empty-reset-filter-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-partyRed-700 text-white active:bg-partyRed-800 transition cursor-pointer">
+              Hiển thị tất cả câu hỏi
+            </button>
+          </div>
+
+          <!-- Footer điều hướng Trước / Sau (Chỉ hiện trên Desktop >= 1024px; Mobile dùng Bottom Action Bar cố định ở đáy) -->
+          <div class="hidden lg:flex bg-stone-50 border-t border-stone-200 px-5 py-4 items-center justify-between gap-3">
+            <button id="prev-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-stone-300 hover:bg-stone-100 disabled:opacity-40 disabled:pointer-events-none transition inline-flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Câu trước</span>
+            </button>
+
+            <span class="text-xs text-slate-400">
+              Phím tắt: <kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[11px] font-mono">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[11px] font-mono">→</kbd> chuyển câu, <kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[11px] font-mono">1-4</kbd> chọn đáp án
+            </span>
+
+            <button id="next-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-partyRed-700 text-white hover:bg-partyRed-800 disabled:opacity-40 disabled:pointer-events-none transition inline-flex items-center gap-2 shadow-xs cursor-pointer">
+              <span>Câu tiếp theo</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Backdrop Bottom Sheet trên Mobile -->
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+
+      <!-- Cột phải (Desktop) / Bottom Sheet trượt từ dưới lên (Mobile): Bảng điều hướng & Lọc nhanh -->
+      <aside id="nav-sidebar" class="fixed inset-x-0 bottom-0 z-50 max-h-[84vh] rounded-t-3xl lg:rounded-2xl lg:max-h-none lg:inset-auto lg:static lg:z-auto lg:col-span-4 bg-white shadow-2xl lg:shadow-sm border-t lg:border border-stone-200 px-4 pt-2.5 safe-bottom-sheet lg:p-5 flex flex-col lg:sticky lg:top-24 transform translate-y-full lg:translate-y-0 transition-transform duration-300 ease-out">
+        
+        <!-- Thanh kéo (Drag Handle) đặc trưng của Bottom Sheet trên Mobile -->
+        <div id="bottom-sheet-handle" class="lg:hidden w-12 h-1.5 bg-stone-300 rounded-full mx-auto mb-3 cursor-pointer"></div>
+
+        <!-- Header Bottom Sheet (Mobile) & Tiêu đề Bảng điều hướng -->
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+            <svg class="w-5 h-5 text-partyRed-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>Danh sách câu hỏi</span>
+          </h3>
+          <div class="flex items-center gap-2">
+            <span id="nav-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-partyRed-50 text-partyRed-800 border border-partyRed-200">
+              105 câu
+            </span>
+            <button id="mobile-drawer-close-btn" type="button" class="lg:hidden p-2 rounded-xl bg-stone-100 text-slate-600 active:bg-stone-200 cursor-pointer" title="Đóng danh sách">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bộ lọc nhanh trạng thái câu hỏi -->
+        <div class="mb-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-1.5">
+            <button id="filter-all-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-partyRed-700 text-white">
+              Tất cả (<span id="count-filter-all">105</span>)
+            </button>
+            <button id="filter-unanswered-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-stone-100 text-slate-700 active:bg-stone-200">
+              Chưa làm (<span id="count-filter-unanswered">105</span>)
+            </button>
+            <button id="filter-flagged-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-stone-100 text-slate-700 active:bg-stone-200">
+              Đánh dấu (<span id="count-filter-flagged">0</span>)
+            </button>
+            <button id="filter-wrong-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-stone-100 text-slate-700 active:bg-stone-200">
+              Câu sai (<span id="count-filter-wrong">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Chú thích màu sắc thu gọn -->
+        <div class="flex items-center justify-between flex-wrap gap-2 text-[11px] text-slate-600 mb-3 pb-2.5 border-b border-stone-100">
+          <div class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded bg-partyRed-700 inline-block"></span>
+            <span>Đang xem</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span>
+            <span>Đúng</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></span>
+            <span>Sai</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded bg-sky-200 border border-sky-400 inline-block"></span>
+            <span>Đã chọn</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-partyGold-500 inline-block"></span>
+            <span>Cờ vàng</span>
+          </div>
+        </div>
+
+        <!-- Lưới nút các câu hỏi (5 cột trên màn hình nhỏ dễ chạm, 6-8 cột trên màn lớn) -->
+        <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-6 gap-2 flex-1 max-h-[38vh] lg:max-h-72 overflow-y-auto pr-1 mb-3.5 content-start">
+          <!-- Các ô số câu hỏi được render bằng JS -->
+        </div>
+
+        <!-- Nút Nộp bài & Chấm điểm -->
+        <div class="pt-3 border-t border-stone-200 flex flex-col gap-1.5 mt-auto">
+          <button id="submit-exam-btn" type="button" class="w-full py-3 px-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-partyRed-700 to-partyRed-800 active:from-partyRed-800 active:to-partyRed-900 shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5 text-partyGold-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="submit-btn-text">Nộp bài & Chấm điểm</span>
+          </button>
+          <p class="hidden lg:block text-[11px] text-center text-slate-500">
+            Chấm điểm thang 10 và mở khóa giải thích toàn bộ bộ đề.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Thanh điều hướng cố định dưới đáy màn hình cho Mobile (Sticky Bottom Action Bar) -->
+  <nav id="mobile-bottom-bar" class="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] px-3 pt-2.5 safe-bottom-bar">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <!-- Nút Câu trước -->
+      <button id="mobile-prev-btn" type="button" class="h-11 px-3.5 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 text-slate-700 border border-stone-200 active:bg-stone-200 disabled:opacity-40 disabled:pointer-events-none transition inline-flex items-center justify-center gap-1 shrink-0 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Trước</span>
+      </button>
+
+      <!-- Nút trung tâm: Mở Bottom Sheet danh sách câu hỏi -->
+      <button id="mobile-drawer-open-btn" type="button" class="flex-1 h-11 px-3 rounded-xl bg-partyRed-50 border border-partyRed-200 text-partyRed-900 active:bg-partyRed-100 transition flex items-center justify-center gap-1.5 font-bold text-xs sm:text-sm min-w-0 cursor-pointer">
+        <svg class="w-4 h-4 text-partyRed-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <span id="mobile-drawer-badge" class="truncate">Câu 1/105 • Bảng câu</span>
+      </button>
+
+      <!-- Nút Câu tiếp theo / Nộp bài -->
+      <button id="mobile-next-btn" type="button" class="h-11 px-4 rounded-xl text-xs sm:text-sm font-bold bg-partyRed-700 text-white active:bg-partyRed-800 shadow-xs transition inline-flex items-center justify-center gap-1 shrink-0 cursor-pointer">
+        <span id="mobile-next-btn-label">Tiếp</span>
+        <svg id="mobile-next-btn-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Footer (Ẩn trên mobile để nhường chỗ cho Bottom Action Bar) -->
+  <footer class="hidden lg:block bg-white border-t border-stone-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Hệ thống ôn tập trắc nghiệm Lịch sử Đảng Cộng sản Việt Nam – Chương 2 & Chương 3.</p>
+      <p class="font-semibold text-partyRed-800">Tổng cộng 105 mốc thời gian & văn kiện lịch sử (1945 – 2026).</p>
+    </div>
+  </footer>
+
+  <!-- Dữ liệu & Logic ứng dụng -->
+  <script>
+    // =========================================================================
+    // 1. CƠ SỞ DỮ LIỆU ĐẦY ĐỦ 105 CÂU HỎI (47 CÂU CHƯƠNG 2 + 58 CÂU CHƯƠNG 3)
+    // =========================================================================
+    const QUESTIONS = [
+      // === PHẦN A: 47 CÂU CHƯƠNG 2 (1945 - 1975) ===
+      {
+        id: 1,
+        chapter: 2,
+        question: "Ban Chấp hành Trung ương Đảng ra Chỉ thị \"Kháng chiến kiến quốc\", xác định thực dân Pháp là kẻ thù chính vào ngày tháng năm nào?",
+        options: ["25-11-1945", "23-9-1945", "6-1-1946", "19-12-1946"],
+        correctIndex: 0,
+        hint: "Diễn ra vào cuối tháng 11 năm 1945, khoảng 2 tháng sau khi Pháp nổ súng đánh chiếm Nam Bộ.",
+        explanation: "Ngày 25-11-1945, Ban Chấp hành Trung ương Đảng ra Chỉ thị 'Kháng chiến kiến quốc', xác định kẻ thù chính của nhân dân ta lúc này là thực dân Pháp xâm lược, đề ra khẩu hiệu 'Dân tộc trên hết, Tổ quốc trên hết'."
+      },
+      {
+        id: 2,
+        chapter: 2,
+        question: "Quốc hội nước Việt Nam Dân chủ Cộng hòa thông qua bản Hiến pháp đầu tiên vào thời gian nào?",
+        options: ["9-11-1946", "2-3-1946", "14-9-1946", "6-1-1946"],
+        correctIndex: 0,
+        hint: "Thông qua tại kỳ họp thứ 2 Quốc hội khóa I vào tháng 11 năm 1946, hơn một tháng trước Toàn quốc kháng chiến.",
+        explanation: "Ngày 9-11-1946, Quốc hội khóa I nước Việt Nam Dân chủ Cộng hòa đã thông qua bản Hiến pháp đầu tiên của nước ta (Hiến pháp năm 1946)."
+      },
+      {
+        id: 3,
+        chapter: 2,
+        question: "Chiến dịch Biên giới nhằm tiêu diệt sinh lực địch và giải phóng dải biên giới Việt - Trung diễn ra vào thời điểm nào?",
+        options: ["Thu Đông 1950", "Thu Đông 1947", "Năm 1948", "Xuân Hè 1954"],
+        correctIndex: 0,
+        hint: "Chiến dịch tiến công quy mô lớn đầu tiên của quân đội ta sau khi Trung Quốc thiết lập quan hệ ngoại giao với Việt Nam.",
+        explanation: "Chiến dịch Biên giới Thu Đông 1950 khai thông con đường liên lạc quốc tế của ta với các nước xã hội chủ nghĩa và giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ."
+      },
+      {
+        id: 4,
+        chapter: 2,
+        question: "Đại hội đại biểu toàn quốc lần thứ II của Đảng quyết định đổi tên Đảng thành Đảng Lao động Việt Nam vào tháng năm nào?",
+        options: ["Tháng 2-1951", "Tháng 11-1953", "Tháng 9-1960", "Tháng 12-1946"],
+        correctIndex: 0,
+        hint: "Họp tại Chiêm Hóa (Tuyên Quang) ngay đầu năm 1951, sau thắng lợi Chiến dịch Biên giới.",
+        explanation: "Tháng 2-1951 (11 đến 19-2-1951), Đại hội II của Đảng quyết định đưa Đảng ra hoạt động công khai với tên gọi Đảng Lao động Việt Nam, bầu Hồ Chí Minh làm Chủ tịch Đảng và Trường Chinh làm Tổng Bí thư."
+      },
+      {
+        id: 5,
+        chapter: 2,
+        question: "Hiệp định Giơnevơ lập lại hòa bình ở Đông Dương được ký kết vào ngày tháng năm nào?",
+        options: ["21-7-1954", "7-5-1954", "27-1-1973", "6-3-1946"],
+        correctIndex: 0,
+        hint: "Được ký kết vào tháng 7 năm 1954, hơn 2 tháng sau Chiến thắng Điện Biên Phủ.",
+        explanation: "Ngày 21-7-1954, Hiệp định Giơnevơ về đình chỉ chiến sự và lập lại hòa bình ở Đông Dương được ký kết, buộc thực dân Pháp chấm dứt chiến tranh xâm lược và rút quân về nước."
+      },
+      {
+        id: 6,
+        chapter: 2,
+        question: "Hội nghị Trung ương lần thứ 15 (khóa II) định hướng sử dụng bạo lực cách mạng để giải phóng miền Nam được triệu tập vào thời điểm nào?",
+        options: ["Tháng 1-1959", "Tháng 8-1956", "17-1-1960", "Tháng 9-1960"],
+        correctIndex: 0,
+        hint: "Họp vào tháng đầu tiên của năm 1959, mở đường cho cao trào Đồng khởi bùng nổ đầu năm 1960.",
+        explanation: "Tháng 1-1959, Hội nghị Trung ương 15 (khóa II) xác định con đường phát triển cơ bản của cách mạng miền Nam là khởi nghĩa giành chính quyền về tay nhân dân bằng bạo lực cách mạng."
+      },
+      {
+        id: 7,
+        chapter: 2,
+        question: "Mặt trận Dân tộc Giải phóng miền Nam Việt Nam được thành lập tại Tân Lập (Tây Ninh) vào ngày tháng năm nào?",
+        options: ["20-12-1960", "17-1-1960", "15-2-1961", "Tháng 10-1961"],
+        correctIndex: 0,
+        hint: "Ra đời vào cuối tháng 12 năm 1960 như kết quả trực tiếp của phong trào Đồng khởi.",
+        explanation: "Ngày 20-12-1960, Mặt trận Dân tộc Giải phóng miền Nam Việt Nam được thành lập tại xã Tân Lập (Tây Ninh) do luật sư Nguyễn Hữu Thọ làm Chủ tịch."
+      },
+      {
+        id: 8,
+        chapter: 2,
+        question: "Quân dân Mỹ Tho lập nên Chiến thắng Ấp Bắc, đánh bại chiến thuật \"trực thăng vận\" và \"thiết xa vận\" của địch vào ngày tháng năm nào?",
+        options: ["2-1-1963", "18-8-1965", "8-3-1965", "Tháng 8-1964"],
+        correctIndex: 0,
+        hint: "Diễn ra ngay ngày mùng 2 tháng Giêng năm 1963 tại Ấp Bắc (Mỹ Tho).",
+        explanation: "Ngày 2-1-1963, quân và dân Mỹ Tho giành thắng lợi vang dội tại Ấp Bắc, chứng minh quân dân miền Nam hoàn toàn có khả năng đánh bại chiến lược 'Chiến tranh đặc biệt' của Mỹ."
+      },
+      {
+        id: 9,
+        chapter: 2,
+        question: "Đế quốc Mỹ buộc phải tuyên bố ngừng ném bom hoàn toàn miền Bắc Việt Nam vào ngày tháng năm nào?",
+        options: ["1-11-1968", "28-1-1967", "Tết Mậu Thân 1968", "27-1-1973"],
+        correctIndex: 0,
+        hint: "Diễn ra vào ngày đầu tiên của tháng 11 năm 1968, sau cuộc Tổng tiến công Tết Mậu Thân.",
+        explanation: "Ngày 1-11-1968, Tổng thống Mỹ Johnson buộc phải tuyên bố chấm dứt không điều kiện việc ném bom và bắn phá trên toàn bộ lãnh thổ miền Bắc Việt Nam."
+      },
+      {
+        id: 10,
+        chapter: 2,
+        question: "Hội nghị lần thứ 21 Ban Chấp hành Trung ương Đảng (khóa III) nhấn mạnh tư tưởng \"nắm vững thời cơ, giữ vững đường lối chiến lược tiến công\" họp vào thời gian nào?",
+        options: ["Tháng 7-1973", "27-1-1973", "Tháng 12-1972", "30-4-1975"],
+        correctIndex: 0,
+        hint: "Họp vào giữa năm 1973, sau khi Mỹ và chính quyền Sài Gòn phá hoại Hiệp định Paris.",
+        explanation: "Tháng 7-1973, Hội nghị Trung ương 21 (khóa III) khẳng định con đường cách mạng miền Nam là con đường bạo lực cách mạng, bất kể trong tình huống nào cũng phải nắm vững thời cơ, giữ vững đường lối chiến lược tiến công."
+      },
+      {
+        id: 11,
+        chapter: 2,
+        question: "Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập khai sinh ra nước Việt Nam Dân chủ Cộng hòa vào ngày tháng năm nào?",
+        options: ["2-9-1945", "19-8-1945", "3-9-1945", "23-9-1945"],
+        correctIndex: 0,
+        hint: "Ngày Quốc khánh của nước Việt Nam.",
+        explanation: "Ngày 2-9-1945, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa."
+      },
+      {
+        id: 12,
+        chapter: 2,
+        question: "Phiên họp đầu tiên của Chính phủ lâm thời nước Việt Nam Dân chủ Cộng hòa diễn ra vào ngày nào?",
+        options: ["3-9-1945", "2-9-1945", "23-9-1945", "25-11-1945"],
+        correctIndex: 0,
+        hint: "Diễn ra ngay ngày hôm sau của Lễ Độc lập 2-9-1945.",
+        explanation: "Ngày 3-9-1945, Chính phủ lâm thời họp phiên đầu tiên dưới sự chủ trì của Chủ tịch Hồ Chí Minh, đề ra 6 nhiệm vụ cấp bách, trước hết là diệt giặc đói, giặc dốt và giặc ngoại xâm."
+      },
+      {
+        id: 13,
+        chapter: 2,
+        question: "Thực dân Pháp nổ súng xâm lược Việt Nam lần thứ 2 tại Sài Gòn - Chợ Lớn vào ngày tháng năm nào?",
+        options: ["23-9-1945", "2-9-1945", "25-11-1945", "19-12-1946"],
+        correctIndex: 0,
+        hint: "Ngày Nam Bộ kháng chiến, diễn ra đúng 3 tuần sau ngày 2-9-1945.",
+        explanation: "Đêm 22 rạng sáng ngày 23-9-1945, thực dân Pháp nổ súng đánh úp trụ sở Ủy ban nhân dân Nam Bộ, mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai."
+      },
+      {
+        id: 14,
+        chapter: 2,
+        question: "Cuộc Tổng tuyển cử bầu Quốc hội đầu tiên của nước Việt Nam Dân chủ Cộng hòa (bầu ra 333 đại biểu) diễn ra vào ngày nào?",
+        options: ["6-1-1946", "2-3-1946", "25-11-1945", "9-11-1946"],
+        correctIndex: 0,
+        hint: "Diễn ra vào ngày mùng 6 tháng Giêng năm 1946.",
+        explanation: "Ngày 6-1-1946, hơn 89% cử tri cả nước đi bỏ phiếu trong cuộc Tổng tuyển cử đầu tiên, bầu ra 333 đại biểu Quốc hội khóa I."
+      },
+      {
+        id: 15,
+        chapter: 2,
+        question: "Chủ tịch Hồ Chí Minh tặng nhân dân Nam Bộ danh hiệu cao quý \"Thành đồng Tổ quốc\" vào thời gian nào?",
+        options: ["Tháng 2-1946", "23-9-1945", "6-1-1946", "6-3-1946"],
+        correctIndex: 0,
+        hint: "Diễn ra vào tháng 2 năm 1946 để biểu dương tinh thần chiến đấu đi đầu chống Pháp của đồng bào Nam Bộ.",
+        explanation: "Tháng 2-1946, Chủ tịch Hồ Chí Minh tặng đồng bào Nam Bộ danh hiệu cao quý 'Thành đồng Tổ quốc' vì tinh thần chiến đấu kiên cường chống thực dân Pháp xâm lược."
+      },
+      {
+        id: 16,
+        chapter: 2,
+        question: "Quốc hội khóa I nước Việt Nam Dân chủ Cộng hòa họp phiên đầu tiên tại Hà Nội vào ngày tháng năm nào?",
+        options: ["2-3-1946", "6-1-1946", "6-3-1946", "9-11-1946"],
+        correctIndex: 0,
+        hint: "Diễn ra vào đầu tháng 3 năm 1946, 4 ngày trước khi ký Hiệp định Sơ bộ.",
+        explanation: "Ngày 2-3-1946, Quốc hội khóa I họp phiên đầu tiên tại Nhà hát Lớn Hà Nội, công nhận Chính phủ liên hiệp kháng chiến do Hồ Chí Minh làm Chủ tịch."
+      },
+      {
+        id: 17,
+        chapter: 2,
+        question: "Chủ tịch Hồ Chí Minh ký với đại diện Chính phủ Pháp (J. Sainteny) bản Hiệp định Sơ bộ nhằm đuổi quân Tưởng về nước vào ngày nào?",
+        options: ["6-3-1946", "2-3-1946", "14-9-1946", "19-12-1946"],
+        correctIndex: 0,
+        hint: "Ký ngày mùng 6 tháng 3 năm 1946 thực hiện sách lược 'Hòa để tiến'.",
+        explanation: "Ngày 6-3-1946, Chủ tịch Hồ Chí Minh ký với J. Sainteny bản Hiệp định Sơ bộ Việt - Pháp, gạt được 20 vạn quân Tưởng về nước và tranh thủ thời gian chuẩn bị thực lực."
+      },
+      {
+        id: 18,
+        chapter: 2,
+        question: "Lực lượng Công an nhân dân đập tan âm mưu đảo chính của Quốc dân đảng trong vụ án số 7 phố Ôn Như Hầu vào ngày tháng năm nào?",
+        options: ["12-7-1946", "6-3-1946", "14-9-1946", "9-11-1946"],
+        correctIndex: 0,
+        hint: "Sự kiện diễn ra vào giữa tháng 7 năm 1946 khi Chủ tịch Hồ Chí Minh đang thăm nước Pháp.",
+        explanation: "Ngày 12-7-1946, lực lượng Công an nhân dân đã kịp thời khám phá và đập tan âm mưu đảo chính lật đổ chính quyền cách mạng của Quốc dân đảng tại số 7 phố Ôn Như Hầu (Hà Nội)."
+      },
+      {
+        id: 19,
+        chapter: 2,
+        question: "Chủ tịch Hồ Chí Minh ký với Bộ trưởng Bộ Pháp quốc Hải ngoại M. Moutet bản Tạm ước tại Pháp vào ngày tháng năm nào?",
+        options: ["14-9-1946", "6-3-1946", "12-7-1946", "9-11-1946"],
+        correctIndex: 0,
+        hint: "Tên gọi khác của văn kiện này gắn liền với ngày ký: Tạm ước 14-9.",
+        explanation: "Ngày 14-9-1946, Chủ tịch Hồ Chí Minh ký với M. Moutet bản Tạm ước 14-9 tại Marseille (Pháp) nhằm kéo dài thời gian hòa hoãn để chuẩn bị kháng chiến."
+      },
+      {
+        id: 20,
+        chapter: 2,
+        question: "Pháo đài Láng nổ súng mở đầu cuộc Toàn quốc kháng chiến và Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến vào ngày nào?",
+        options: ["19-12-1946", "9-11-1946", "23-9-1945", "Thu Đông 1947"],
+        correctIndex: 0,
+        hint: "Đêm 19 tháng 12 năm 1946, tiếng súng kháng chiến vang lên tại Thủ đô Hà Nội.",
+        explanation: "Ngày 19-12-1946, Pháo đài Láng nổ súng mở đầu cuộc Toàn quốc kháng chiến. Tối cùng ngày, Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến."
+      },
+      {
+        id: 21,
+        chapter: 2,
+        question: "Quân và dân ta đập tan cuộc tiến công quy mô lớn của 1,5 vạn quân Pháp lên căn cứ địa Việt Bắc vào thời gian nào?",
+        options: ["Thu Đông 1947", "19-12-1946", "Năm 1948", "Thu Đông 1950"],
+        correctIndex: 0,
+        hint: "Chiến thắng lớn đầu tiên của ta trong kháng chiến chống Pháp, đánh bại chiến lược 'đánh nhanh thắng nhanh'.",
+        explanation: "Chiến dịch Việt Bắc Thu Đông 1947 đập tan cuộc tiến công quy mô lớn của 1,5 vạn quân Pháp lên căn cứ địa Việt Bắc, bảo vệ an toàn cơ quan đầu não kháng chiến."
+      },
+      {
+        id: 22,
+        chapter: 2,
+        question: "Chủ tịch Hồ Chí Minh ký sắc lệnh phong quân hàm Đại tướng đầu tiên của Quân đội nhân dân Việt Nam cho đồng chí Võ Nguyên Giáp vào năm nào?",
+        options: ["Năm 1948", "Năm 1946", "Năm 1950", "Năm 1954"],
+        correctIndex: 0,
+        hint: "Diễn ra một năm sau Chiến thắng Việt Bắc Thu Đông 1947.",
+        explanation: "Năm 1948, Chủ tịch Hồ Chí Minh ký sắc lệnh phong quân hàm Đại tướng đầu tiên của Quân đội nhân dân Việt Nam cho đồng chí Võ Nguyên Giáp."
+      },
+      {
+        id: 23,
+        chapter: 2,
+        question: "Chủ trương phát động quần chúng triệt để giảm tô và thực hiện cải cách ruộng đất được Đảng đề ra vào thời điểm nào?",
+        options: ["Tháng 11-1953", "Tháng 2-1951", "4-12-1953", "7-5-1954"],
+        correctIndex: 0,
+        hint: "Đảng đề ra chủ trương này vào tháng 11 năm 1953 để bồi dưỡng sức dân cho kháng chiến.",
+        explanation: "Tháng 11-1953, Đảng đề ra chủ trương phát động quần chúng triệt để giảm tô và thực hiện cải cách ruộng đất."
+      },
+      {
+        id: 24,
+        chapter: 2,
+        question: "Quốc hội nước Việt Nam Dân chủ Cộng hòa chính thức thông qua Luật cải cách ruộng đất vào ngày tháng năm nào?",
+        options: ["4-12-1953", "Tháng 11-1953", "7-5-1954", "21-7-1954"],
+        correctIndex: 0,
+        hint: "Diễn ra vào đầu tháng 12 năm 1953, ngay sau chủ trương của Đảng tháng 11-1953.",
+        explanation: "Ngày 4-12-1953, Quốc hội thông qua Luật cải cách ruộng đất, hiện thực hóa khẩu hiệu 'Người cày có ruộng'."
+      },
+      {
+        id: 25,
+        chapter: 2,
+        question: "Quân và dân ta tiêu diệt hoàn toàn tập đoàn cứ điểm của thực dân Pháp sau 56 ngày đêm làm nên Chiến thắng Điện Biên Phủ vào ngày nào?",
+        options: ["7-5-1954", "21-7-1954", "4-12-1953", "Thu Đông 1950"],
+        correctIndex: 0,
+        hint: "Mốc son chói lọi vào đầu tháng 5 năm 1954 'lừng lẫy năm châu, chấn động địa cầu'.",
+        explanation: "Ngày 7-5-1954, quân và dân ta tiêu diệt hoàn toàn tập đoàn cứ điểm Điện Biên Phủ sau 56 ngày đêm chiến đấu, giáng đòn quyết định đánh bại thực dân Pháp."
+      },
+      {
+        id: 26,
+        chapter: 2,
+        question: "Đồng chí Lê Duẩn chủ trì soạn thảo dự thảo \"Đề cương đường lối cách mạng miền Nam\" vào thời gian nào?",
+        options: ["Tháng 8-1956", "Tháng 1-1959", "21-7-1954", "17-1-1960"],
+        correctIndex: 0,
+        hint: "Văn kiện lý luận quan trọng được soạn thảo vào tháng 8 năm 1956 tại miền Nam.",
+        explanation: "Tháng 8-1956, đồng chí Lê Duẩn soạn thảo dự thảo 'Đề cương đường lối cách mạng miền Nam', chuẩn bị cơ sở lý luận cho Nghị quyết Trung ương 15."
+      },
+      {
+        id: 27,
+        chapter: 2,
+        question: "Phong trào Khởi nghĩa Đồng khởi bùng nổ mạnh mẽ tại huyện Mỏ Cày, tỉnh Bến Tre vào ngày tháng năm nào?",
+        options: ["17-1-1960", "Tháng 1-1959", "20-12-1960", "Tháng 9-1960"],
+        correctIndex: 0,
+        hint: "Bùng nổ vào giữa tháng 1 năm 1960 dưới sự lãnh đạo trực tiếp của đồng chí Nguyễn Thị Định.",
+        explanation: "Ngày 17-1-1960, phong trào Khởi nghĩa Đồng khởi bùng nổ mạnh mẽ tại huyện Mỏ Cày, tỉnh Bến Tre, chuyển cách mạng miền Nam sang thế tiến công."
+      },
+      {
+        id: 28,
+        chapter: 2,
+        question: "Đại hội đại biểu toàn quốc lần thứ III của Đảng xác định đường lối tiến hành đồng thời hai chiến lược cách mạng ở hai miền và bầu đồng chí Lê Duẩn làm Bí thư thứ nhất vào thời gian nào?",
+        options: ["Tháng 9-1960", "17-1-1960", "20-12-1960", "Tháng 2-1951"],
+        correctIndex: 0,
+        hint: "Họp tại Thủ đô Hà Nội vào tháng 9 năm 1960.",
+        explanation: "Tháng 9-1960, Đại hội III của Đảng họp tại Hà Nội, xác định đường lối tiến hành đồng thời hai chiến lược cách mạng ở hai miền và bầu đồng chí Lê Duẩn làm Bí thư thứ nhất."
+      },
+      {
+        id: 29,
+        chapter: 2,
+        question: "Các lực lượng vũ trang ở miền Nam được thống nhất với tên gọi Quân giải phóng miền Nam vào ngày tháng năm nào?",
+        options: ["15-2-1961", "20-12-1960", "Tháng 10-1961", "2-1-1963"],
+        correctIndex: 0,
+        hint: "Diễn ra vào giữa tháng 2 năm 1961, khoảng 2 tháng sau khi thành lập Mặt trận Dân tộc Giải phóng miền Nam.",
+        explanation: "Ngày 15-2-1961, các lực lượng vũ trang cách mạng ở miền Nam được thống nhất với tên gọi Quân giải phóng miền Nam."
+      },
+      {
+        id: 30,
+        chapter: 2,
+        question: "Trung ương Cục miền Nam được thành lập do đồng chí Nguyễn Văn Linh làm Bí thư vào thời gian nào?",
+        options: ["Tháng 10-1961", "15-2-1961", "20-12-1960", "Tháng 9-1960"],
+        correctIndex: 0,
+        hint: "Thành lập vào tháng 10 năm 1961 để tăng cường sự lãnh đạo trực tiếp của Đảng đối với cách mạng miền Nam.",
+        explanation: "Tháng 10-1961, Trung ương Cục miền Nam được thành lập do đồng chí Nguyễn Văn Linh làm Bí thư."
+      },
+      {
+        id: 31,
+        chapter: 2,
+        question: "Đế quốc Mỹ dựng lên \"Sự kiện Vịnh Bắc Bộ\" để lấy cớ ném bom đánh phá miền Bắc Việt Nam vào thời điểm nào?",
+        options: ["Tháng 8-1964", "2-1-1963", "8-3-1965", "18-8-1965"],
+        correctIndex: 0,
+        hint: "Diễn ra vào đầu tháng 8 năm 1964, mở đầu chiến tranh phá hoại miền Bắc lần thứ nhất.",
+        explanation: "Tháng 8-1964, đế quốc Mỹ dựng lên 'Sự kiện Vịnh Bắc Bộ' để lấy cớ ném bom đánh phá miền Bắc Việt Nam."
+      },
+      {
+        id: 32,
+        chapter: 2,
+        question: "Quân viễn chinh Mỹ bắt đầu đổ bộ vào Đà Nẵng, trực tiếp tham chiến ở chiến trường miền Nam vào ngày tháng năm nào?",
+        options: ["8-3-1965", "Tháng 8-1964", "18-8-1965", "28-1-1967"],
+        correctIndex: 0,
+        hint: "Ngày 8 tháng 3 năm 1965, mở đầu chiến lược 'Chiến tranh cục bộ'.",
+        explanation: "Ngày 8-3-1965, quân viễn chinh Mỹ đổ bộ vào Đà Nẵng, trực tiếp tham chiến ở chiến trường miền Nam."
+      },
+      {
+        id: 33,
+        chapter: 2,
+        question: "Quân và dân miền Nam lập nên Chiến thắng Vạn Tường, đánh bại cuộc hành quân \"tìm diệt\" quy mô lớn đầu tiên của quân Mỹ vào ngày nào?",
+        options: ["18-8-1965", "8-3-1965", "2-1-1963", "28-1-1967"],
+        correctIndex: 0,
+        hint: "Diễn ra vào tháng 8 năm 1965 tại Quảng Ngãi.",
+        explanation: "Ngày 18-8-1965, quân và dân miền Nam lập nên Chiến thắng Vạn Tường, đánh bại cuộc hành quân 'tìm diệt' quy mô lớn đầu tiên của quân Mỹ."
+      },
+      {
+        id: 34,
+        chapter: 2,
+        question: "Hội nghị Trung ương lần thứ 13 (khóa III) quyết định mở mặt trận ngoại giao, kết hợp đấu tranh quân sự, chính trị với ngoại giao họp vào ngày nào?",
+        options: ["28-1-1967", "1-11-1968", "Tháng 7-1973", "18-8-1965"],
+        correctIndex: 0,
+        hint: "Họp vào cuối tháng 1 năm 1967, nâng đấu tranh ngoại giao thành một mặt trận chiến lược.",
+        explanation: "Ngày 28-1-1967, Hội nghị Trung ương 13 (khóa III) quyết định mở mặt trận ngoại giao, kết hợp chặt chẽ đấu tranh quân sự, chính trị với ngoại giao."
+      },
+      {
+        id: 35,
+        chapter: 2,
+        question: "Quân và dân Việt Nam phối hợp cùng quân dân Lào đánh bại cuộc hành quân \"Lam Sơn 719\" của Mỹ - ngụy vào năm nào?",
+        options: ["Năm 1971", "Năm 1969", "Tháng 12-1972", "Tháng 7-1973"],
+        correctIndex: 0,
+        hint: "Con số 719 trong tên chiến dịch gắn liền với năm 1971 và Đường số 9.",
+        explanation: "Năm 1971, quân và dân Việt Nam phối hợp cùng quân dân Lào đánh bại cuộc hành quân 'Lam Sơn 719' của Mỹ - ngụy tại khu vực Đường 9 - Nam Lào."
+      },
+      {
+        id: 36,
+        chapter: 2,
+        question: "Quân và dân miền Bắc bắn rơi 84 máy bay Mỹ (trong đó có 34 chiếc B-52) suốt 12 ngày đêm làm nên trận \"Điện Biên Phủ trên không\" vào thời gian nào?",
+        options: ["Tháng 12-1972", "1-11-1968", "27-1-1973", "Năm 1971"],
+        correctIndex: 0,
+        hint: "Diễn ra cuối tháng 12 năm 1972 trên bầu trời Hà Nội, Hải Phòng.",
+        explanation: "Tháng 12-1972, quân và dân miền Bắc bắn rơi 84 máy bay Mỹ (gồm 34 chiếc B-52) trong 12 ngày đêm, làm nên chiến thắng 'Điện Biên Phủ trên không'."
+      },
+      {
+        id: 37,
+        chapter: 2,
+        question: "Cuộc Tổng tiến công và nổi dậy đồng loạt vào các đô thị, dinh lũy của Mỹ - ngụy trên toàn miền Nam diễn ra vào dịp nào?",
+        options: ["Tết Mậu Thân 1968", "1-11-1968", "28-1-1967", "Mùa Xuân 1975"],
+        correctIndex: 0,
+        hint: "Cuộc tổng tiến công dịp Tết năm 1968 làm lung lay tận gốc ý chí xâm lược của đế quốc Mỹ.",
+        explanation: "Cuộc Tổng tiến công và nổi dậy Tết Mậu Thân 1968 tấn công đồng loạt vào các đô thị, dinh lũy của Mỹ - ngụy trên toàn miền Nam, tạo bước ngoặt quyết định của cuộc kháng chiến."
+      },
+      {
+        id: 38,
+        chapter: 2,
+        question: "Chủ tịch Hồ Chí Minh viết bài thơ chúc Tết nổi tiếng có câu \"Vì độc lập, vì tự do / Đánh cho Mỹ cút, đánh cho ngụy nhào\" vào năm nào?",
+        options: ["Năm 1969", "Năm 1968", "Năm 1971", "Năm 1973"],
+        correctIndex: 0,
+        hint: "Bài thơ chúc Tết Kỷ Dậu – cũng là bài thơ chúc Tết cuối cùng của Bác Hồ.",
+        explanation: "Năm 1969, Chủ tịch Hồ Chí Minh viết bài thơ chúc Tết nổi tiếng với câu: 'Vì độc lập, vì tự do / Đánh cho Mỹ cút, đánh cho ngụy nhào'."
+      },
+      {
+        id: 39,
+        chapter: 2,
+        question: "Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được ký kết vào ngày tháng năm nào?",
+        options: ["27-1-1973", "Tháng 12-1972", "Tháng 7-1973", "21-7-1954"],
+        correctIndex: 0,
+        hint: "Ký kết vào cuối tháng 1 năm 1973, sau thất bại của Mỹ trong trận 'Điện Biên Phủ trên không'.",
+        explanation: "Ngày 27-1-1973, Hiệp định Paris được ký kết, Mỹ cam kết tôn trọng độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ của Việt Nam và rút hết quân về nước."
+      },
+      {
+        id: 40,
+        chapter: 2,
+        question: "Cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975 kéo dài trong 55 ngày đêm đã giành toàn thắng, giải phóng hoàn toàn miền Nam vào ngày nào?",
+        options: ["30-4-1975", "27-1-1973", "Tháng 7-1973", "7-5-1954"],
+        correctIndex: 0,
+        hint: "Ngày Giải phóng miền Nam, thống nhất đất nước.",
+        explanation: "Ngày 30-4-1975, cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975 kéo dài trong 55 ngày đêm đã giành toàn thắng, giải phóng hoàn toàn miền Nam."
+      },
+      {
+        id: 41,
+        chapter: 2,
+        question: "Văn kiện nào của Đảng ban hành ngày 25-11-1945 đã đề ra khẩu hiệu \"Dân tộc trên hết, Tổ quốc trên hết\" trước tình thế ngàn cân treo sợi tóc?",
+        options: ["Chỉ thị Kháng chiến kiến quốc", "Hiệp định Sơ bộ", "Lời kêu gọi toàn quốc kháng chiến", "Tuyên ngôn Độc lập"],
+        correctIndex: 0,
+        hint: "Văn kiện định hướng bảo vệ chính quyền cách mạng non trẻ cuối năm 1945.",
+        explanation: "Chỉ thị 'Kháng chiến kiến quốc' (25-11-1945) xác định Pháp là kẻ thù chính và đề ra khẩu hiệu 'Dân tộc trên hết, Tổ quốc trên hết'."
+      },
+      {
+        id: 42,
+        chapter: 2,
+        question: "Văn kiện nào được ký ngày 6-3-1946 chấp nhận cho 15.000 quân Pháp ra miền Bắc thay thế quân Tưởng rút về nước?",
+        options: ["Hiệp định Sơ bộ", "Tạm ước 14-9", "Hiệp định Giơnevơ", "Chỉ thị Kháng chiến kiến quốc"],
+        correctIndex: 0,
+        hint: "Văn kiện ngoại giao đầu tiên nước Việt Nam Dân chủ Cộng hòa ký với nước ngoài (6-3-1946).",
+        explanation: "Hiệp định Sơ bộ (6-3-1946) chấp nhận 15.000 quân Pháp ra Bắc thay Tưởng rút về và buộc Pháp công nhận Việt Nam là quốc gia tự do."
+      },
+      {
+        id: 43,
+        chapter: 2,
+        question: "Khi thực dân Pháp gửi tối hậu thư đòi giải giáp lực lượng tự vệ Hà Nội, văn kiện lịch sử nào đã được ban hành ngày 19-12-1946 với tinh thần \"Thà hy sinh tất cả, chứ nhất định không chịu mất nước\"?",
+        options: ["Lời kêu gọi toàn quốc kháng chiến", "Chỉ thị Kháng chiến kiến quốc", "Tuyên ngôn Độc lập", "Hiệp định Sơ bộ"],
+        correctIndex: 0,
+        hint: "Văn kiện bất hủ do Chủ tịch Hồ Chí Minh viết đêm 19-12-1946.",
+        explanation: "Lời kêu gọi toàn quốc kháng chiến (19-12-1946) kêu gọi toàn dân đứng lên kháng chiến với tinh thần 'Thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ'."
+      },
+      {
+        id: 44,
+        chapter: 2,
+        question: "Tại Đại hội đại biểu toàn quốc lần thứ II của Đảng (tháng 2-1951), đồng chí nào được bầu giữ chức vụ Tổng Bí thư của Đảng Lao động Việt Nam?",
+        options: ["Trường Chinh", "Hồ Chí Minh", "Lê Duẩn", "Võ Nguyên Giáp"],
+        correctIndex: 0,
+        hint: "Tác giả của tác phẩm nổi tiếng 'Kháng chiến nhất định thắng lợi'.",
+        explanation: "Tại Đại hội II của Đảng (tháng 2-1951), đồng chí Trường Chinh được bầu giữ chức vụ Tổng Bí thư của Đảng Lao động Việt Nam."
+      },
+      {
+        id: 45,
+        chapter: 2,
+        question: "Trước chính sách tố cộng, diệt cộng và Luật 10/59 tàn sát đồng bào miền Nam của Mỹ - Diệm, hội nghị nào vào tháng 1-1959 đã khẳng định con đường phát triển cơ bản của cách mạng miền Nam là khởi nghĩa giành chính quyền về tay nhân dân?",
+        options: ["Hội nghị Trung ương 15 (khóa II)", "Hội nghị Trung ương 13 (khóa III)", "Hội nghị Trung ương 21 (khóa III)", "Đại hội đại biểu toàn quốc lần thứ III"],
+        correctIndex: 0,
+        hint: "Hội nghị lịch sử đầu năm 1959 thổi bùng ngọn lửa Đồng khởi.",
+        explanation: "Hội nghị Trung ương 15 (khóa II) tháng 1-1959 định hướng sử dụng bạo lực cách mạng, kết hợp đấu tranh chính trị với đấu tranh vũ trang để giải phóng miền Nam."
+      },
+      {
+        id: 46,
+        chapter: 2,
+        question: "Đại hội nào của Đảng vào tháng 9-1960 được đánh dấu là mốc tiến hành đồng thời hai chiến lược cách mạng: cách mạng xã hội chủ nghĩa ở miền Bắc và cách mạng dân tộc dân chủ nhân dân ở miền Nam?",
+        options: ["Đại hội đại biểu toàn quốc lần thứ III", "Đại hội đại biểu toàn quốc lần thứ II", "Hội nghị Trung ương 15 (khóa II)", "Hội nghị Trung ương 21 (khóa III)"],
+        correctIndex: 0,
+        hint: "Đại hội bầu đồng chí Lê Duẩn làm Bí thư thứ nhất Ban Chấp hành Trung ương.",
+        explanation: "Đại hội đại biểu toàn quốc lần thứ III (tháng 9-1960) đề ra hai chiến lược cách mạng song song ở hai miền Nam - Bắc."
+      },
+      {
+        id: 47,
+        chapter: 2,
+        question: "Sau thất bại nặng nề của Mỹ trong cuộc tập kích chiến lược đường không bằng B-52 cuối năm 1972, văn kiện ngoại giao nào được ký ngày 27-1-1973 buộc Mỹ phải rút hết quân viễn chinh và quân chư hầu khỏi miền Nam?",
+        options: ["Hiệp định Paris", "Hiệp định Giơnevơ", "Hiệp định Sơ bộ", "Tạm ước 14-9"],
+        correctIndex: 0,
+        hint: "Hiệp định ký tại thủ đô nước Pháp đầu năm 1973.",
+        explanation: "Hiệp định Paris năm 1973 (ký ngày 27-1-1973) buộc Mỹ công nhận các quyền dân tộc cơ bản của Việt Nam và rút hết quân viễn chinh về nước."
+      },
+
+      // === PHẦN B: 58 CÂU CHƯƠNG 3 (1975 - 2026) ===
+      {
+        id: 48,
+        chapter: 3,
+        question: "Tập đoàn phản động Pôn Pốt cho quân đánh chiếm đảo Thổ Chu và đảo Phú Quốc của Việt Nam vào ngày tháng năm nào?",
+        options: ["3-5-1975", "30-4-1975", "7-1-1979", "17-2-1979"],
+        correctIndex: 0,
+        hint: "Chỉ diễn ra 3 ngày sau ngày giải phóng hoàn toàn miền Nam 30-4-1975.",
+        explanation: "Ngay từ ngày 3-5-1975, tập đoàn phản động Pôn Pốt đã cho quân đổ bộ đánh chiếm đảo Phú Quốc và sau đó là đảo Thổ Chu của Việt Nam."
+      },
+      {
+        id: 49,
+        chapter: 3,
+        question: "Hội nghị lần thứ 24 Ban Chấp hành Trung ương Đảng (khóa III) đề ra nhiệm vụ chiến lược \"Hoàn thành thống nhất nước nhà\" họp vào thời điểm nào?",
+        options: ["Tháng 8-1975", "Tháng 11-1975", "25-4-1976", "14-12-1976"],
+        correctIndex: 0,
+        hint: "Họp tại Đà Lạt vào tháng 8 năm 1975, khoảng 3 tháng sau ngày miền Nam giải phóng.",
+        explanation: "Tháng 8-1975, Hội nghị lần thứ 24 Ban Chấp hành Trung ương Đảng (khóa III) đề ra nhiệm vụ chiến lược: 'Hoàn thành thống nhất nước nhà, đưa cả nước tiến nhanh, tiến mạnh, tiến vững chắc lên chủ nghĩa xã hội'."
+      },
+      {
+        id: 50,
+        chapter: 3,
+        question: "Hội nghị hiệp thương chính trị của hai đoàn đại biểu Bắc – Nam bàn về thống nhất đất nước về mặt nhà nước diễn ra tại Sài Gòn vào thời gian nào?",
+        options: ["Tháng 11-1975", "Tháng 8-1975", "25-4-1976", "24-6 đến 3-7-1976"],
+        correctIndex: 0,
+        hint: "Diễn ra tại Sài Gòn vào tháng 11 năm 1975, nhất trí tổ chức Tổng tuyển cử chung trên toàn quốc.",
+        explanation: "Tháng 11-1975, Hội nghị hiệp thương chính trị của hai đoàn đại biểu Bắc - Nam họp tại Sài Gòn, nhất trí hoàn toàn chủ trương tổ chức Tổng tuyển cử bầu Quốc hội chung cho cả nước."
+      },
+      {
+        id: 51,
+        chapter: 3,
+        question: "Cuộc Tổng tuyển cử bầu Quốc hội chung của cả nước thống nhất (Quốc hội khóa VI) diễn ra vào ngày tháng năm nào?",
+        options: ["25-4-1976", "Tháng 11-1975", "24-6 đến 3-7-1976", "14-12-1976"],
+        correctIndex: 0,
+        hint: "Diễn ra vào cuối tháng 4 năm 1976, gần tròn 1 năm sau ngày thống nhất non sông.",
+        explanation: "Ngày 25-4-1976, cuộc Tổng tuyển cử bầu Quốc hội chung của cả nước thống nhất (Quốc hội khóa VI) được tiến hành thắng lợi với hơn 98,77% cử tri đi bầu."
+      },
+      {
+        id: 52,
+        chapter: 3,
+        question: "Kỳ họp thứ nhất Quốc hội khóa VI bầu Tôn Đức Thắng làm Chủ tịch nước, Trường Chinh làm Chủ tịch Ủy ban Thường vụ Quốc hội và Phạm Văn Đồng làm Thủ tướng diễn ra vào thời gian nào?",
+        options: ["24-6 đến 3-7-1976", "25-4-1976", "14-12-1976", "Tháng 11-1975"],
+        correctIndex: 0,
+        hint: "Kỳ họp quyết định đặt tên nước là Cộng hòa Xã hội Chủ nghĩa Việt Nam, diễn ra từ cuối tháng 6 đến đầu tháng 7 năm 1976.",
+        explanation: "Từ ngày 24-6 đến 3-7-1976, kỳ họp thứ nhất Quốc hội khóa VI quyết định lấy tên nước là Cộng hòa Xã hội Chủ nghĩa Việt Nam và bầu các chức vụ lãnh đạo cao nhất của Nhà nước."
+      },
+      {
+        id: 53,
+        chapter: 3,
+        question: "Đại hội đại biểu toàn quốc lần thứ IV của Đảng quyết định đổi tên Đảng thành Đảng Cộng sản Việt Nam và bầu đồng chí Lê Duẩn làm Tổng Bí thư khai mạc vào ngày nào?",
+        options: ["14-12-1976", "25-4-1976", "27-3-1982", "15-12-1986"],
+        correctIndex: 0,
+        hint: "Khai mạc vào giữa tháng 12 năm 1976 tại Thủ đô Hà Nội.",
+        explanation: "Ngày 14-12-1976, Đại hội đại biểu toàn quốc lần thứ IV của Đảng khai mạc, quyết định đổi tên Đảng Lao động Việt Nam thành Đảng Cộng sản Việt Nam và bầu đồng chí Lê Duẩn làm Tổng Bí thư."
+      },
+      {
+        id: 54,
+        chapter: 3,
+        question: "Quân tình nguyện Việt Nam phối hợp cùng lực lượng cách mạng Campuchia giải phóng thủ đô Phnôm Pênh, lật đổ chế độ diệt chủng Pôn Pốt vào ngày tháng năm nào?",
+        options: ["7-1-1979", "3-5-1975", "17-2-1979", "Tháng 8-1979"],
+        correctIndex: 0,
+        hint: "Diễn ra ngay tuần đầu tiên của tháng 1 năm 1979.",
+        explanation: "Ngày 7-1-1979, quân tình nguyện Việt Nam phối hợp cùng lực lượng vũ trang cách mạng Campuchia giải phóng thủ đô Phnôm Pênh, cứu nhân dân Campuchia thoát khỏi họa diệt chủng Pôn Pốt."
+      },
+      {
+        id: 55,
+        chapter: 3,
+        question: "Chiến tranh biên giới phía Bắc bùng nổ khi Trung Quốc huy động hơn 60 vạn quân tấn công toàn tuyến biên giới nước ta vào ngày tháng năm nào?",
+        options: ["17-2-1979", "7-1-1979", "Tháng 8-1979", "Tháng 11-1991"],
+        correctIndex: 0,
+        hint: "Diễn ra vào giữa tháng 2 năm 1979, hơn 1 tháng sau khi chế độ Pôn Pốt sụp đổ.",
+        explanation: "Ngày 17-2-1979, Trung Quốc huy động hơn 60 vạn quân đồng loạt tấn công toàn tuyến biên giới phía Bắc nước ta từ Lai Châu đến Quảng Ninh."
+      },
+      {
+        id: 56,
+        chapter: 3,
+        question: "Hội nghị Trung ương 6 (khóa IV) chủ trương khắc phục khuyết điểm, cho phép \"sản xuất bung ra\" — được xem là bước đột phá đổi mới kinh tế đầu tiên của Đảng — họp vào thời điểm nào?",
+        options: ["Tháng 8-1979", "Tháng 1-1981", "Tháng 6-1985", "Tháng 8-1986"],
+        correctIndex: 0,
+        hint: "Họp vào tháng 8 năm 1979 nhằm tháo gỡ khó khăn cho sản xuất nông nghiệp và công nghiệp.",
+        explanation: "Tháng 8-1979, Hội nghị Trung ương 6 (khóa IV) chủ trương khắc phục khuyết điểm trong quản lý kinh tế, cho phép 'sản xuất bung ra' — đánh dấu bước đột phá đầu tiên về đổi mới kinh tế."
+      },
+      {
+        id: 57,
+        chapter: 3,
+        question: "Ban Bí thư Trung ương Đảng ban hành Chỉ thị 100-CT/TW (Khoán 100) về khoán sản phẩm đến nhóm và người lao động trong nông nghiệp vào thời gian nào?",
+        options: ["Tháng 1-1981", "Tháng 8-1979", "Tháng 4-1988", "27-3-1982"],
+        correctIndex: 0,
+        hint: "Ban hành vào đầu năm 1981 (ngày 13-1-1981), tạo luồng sinh khí mới cho sản xuất nông nghiệp.",
+        explanation: "Tháng 1-1981, Ban Bí thư ban hành Chỉ thị 100-CT/TW (Khoán 100) về khoán sản phẩm đến nhóm và người lao động trong hợp tác xã nông nghiệp."
+      },
+      {
+        id: 58,
+        chapter: 3,
+        question: "Đại hội đại biểu toàn quốc lần thứ V của Đảng xác định chặng đường đầu tiên của thời kỳ quá độ và coi nông nghiệp là mặt trận hàng đầu khai mạc vào ngày nào?",
+        options: ["27-3-1982", "14-12-1976", "15-12-1986", "Tháng 6-1985"],
+        correctIndex: 0,
+        hint: "Khai mạc vào cuối tháng 3 năm 1982 tại Hà Nội.",
+        explanation: "Ngày 27-3-1982, Đại hội V của Đảng khai mạc, xác định chặng đường đầu tiên của thời kỳ quá độ và coi nông nghiệp là mặt trận hàng đầu."
+      },
+      {
+        id: 59,
+        chapter: 3,
+        question: "Hội nghị Trung ương 8 (khóa V) chủ trương xóa bỏ cơ chế tập trung quan liêu bao cấp, lấy giá – lương – tiền làm khâu đột phá (bước đột phá thứ hai) họp vào thời gian nào?",
+        options: ["Tháng 6-1985", "Tháng 8-1979", "Tháng 8-1986", "15-12-1986"],
+        correctIndex: 0,
+        hint: "Họp vào tháng 6 năm 1985, chính thức thừa nhận sản xuất hàng hóa và quy luật sản xuất hàng hóa.",
+        explanation: "Tháng 6-1985, Hội nghị Trung ương 8 (khóa V) quyết định dứt khoát xóa bỏ cơ chế tập trung quan liêu bao cấp, thực hiện cơ chế một giá, lấy giá - lương - tiền làm khâu đột phá."
+      },
+      {
+        id: 60,
+        chapter: 3,
+        question: "Hội nghị bất thường Ban Chấp hành Trung ương Đảng bầu đồng chí Trường Chinh giữ chức Tổng Bí thư sau khi đồng chí Lê Duẩn qua đời diễn ra vào thời gian nào?",
+        options: ["Tháng 7-1986", "Tháng 8-1986", "15-12-1986", "Tháng 6-1985"],
+        correctIndex: 0,
+        hint: "Diễn ra vào tháng 7 năm 1986 (ngày 14-7-1986), 5 tháng trước Đại hội VI.",
+        explanation: "Tháng 7-1986, sau khi Tổng Bí thư Lê Duẩn từ trần, Hội nghị bất thường Ban Chấp hành Trung ương Đảng đã bầu đồng chí Trường Chinh giữ chức Tổng Bí thư."
+      },
+      {
+        id: 61,
+        chapter: 3,
+        question: "Bộ Chính trị khóa V đưa ra kết luận về điều chỉnh cơ cấu sản xuất, cơ cấu đầu tư, thừa nhận nhiều thành phần kinh tế (bước đột phá thứ ba) vào thời gian nào?",
+        options: ["Tháng 8-1986", "Tháng 6-1985", "Tháng 7-1986", "15-12-1986"],
+        correctIndex: 0,
+        hint: "Diễn ra vào tháng 8 năm 1986 dưới sự chủ trì của Tổng Bí thư Trường Chinh, chuẩn bị trực tiếp cho Đại hội VI.",
+        explanation: "Tháng 8-1986, Bộ Chính trị đưa ra Kết luận đối với một số vấn đề thuộc về quan điểm kinh tế (bước đột phá thứ ba), quyết định trực tiếp đến sự ra đời đường lối đổi mới của Đại hội VI."
+      },
+      {
+        id: 62,
+        chapter: 3,
+        question: "Đại hội đại biểu toàn quốc lần thứ VI của Đảng khởi xướng đường lối đổi mới toàn diện và bầu đồng chí Nguyễn Văn Linh làm Tổng Bí thư khai mạc vào ngày nào?",
+        options: ["15-12-1986", "27-3-1982", "24-6-1991", "Tháng 8-1986"],
+        correctIndex: 0,
+        hint: "Khai mạc vào giữa tháng 12 năm 1986 – bước ngoặt lịch sử mở ra thời kỳ Đổi mới.",
+        explanation: "Ngày 15-12-1986, Đại hội đại biểu toàn quốc lần thứ VI của Đảng khai mạc, khởi xướng đường lối đổi mới toàn diện đất nước và bầu đồng chí Nguyễn Văn Linh làm Tổng Bí thư."
+      },
+      {
+        id: 63,
+        chapter: 3,
+        question: "Chỉ số lạm phát ở Việt Nam tăng vọt lên mức đỉnh điểm 774% vào năm nào?",
+        options: ["Năm 1986", "Năm 1988", "Năm 1990", "Năm 1995"],
+        correctIndex: 0,
+        hint: "Đỉnh điểm khủng hoảng kinh tế - xã hội đúng vào năm diễn ra Đại hội VI.",
+        explanation: "Năm 1986, lạm phát ở nước ta lên tới đỉnh điểm 774,7%, phản ánh sự khủng hoảng gay gắt của cơ chế bao cấp trước khi thực hiện công cuộc đổi mới."
+      },
+      {
+        id: 64,
+        chapter: 3,
+        question: "Hội nghị Trung ương lần thứ 2 (khóa VI) giải quyết những vấn đề cấp bách về phân phối, lưu thông họp vào thời gian nào?",
+        options: ["Tháng 4-1987", "Tháng 11-1987", "Tháng 4-1988", "Tháng 3-1989"],
+        correctIndex: 0,
+        hint: "Họp vào tháng 4 năm 1987 (thực hiện '4 giảm': giảm bội chi ngân sách, giảm nhịp độ tăng giá, giảm lạm phát, giảm khó khăn đời sống).",
+        explanation: "Tháng 4-1987, Hội nghị Trung ương 2 (khóa VI) tập trung giải quyết những vấn đề cấp bách về phân phối, lưu thông, chủ trương mở rộng giao lưu hàng hóa và giảm bội chi ngân sách."
+      },
+      {
+        id: 65,
+        chapter: 3,
+        question: "Hội đồng Bộ trưởng ban hành Quyết định 217-HĐBT trao quyền tự chủ sản xuất kinh doanh cho các doanh nghiệp quốc doanh vào thời gian nào?",
+        options: ["Tháng 11-1987", "Tháng 4-1987", "Tháng 1-1988", "Tháng 4-1988"],
+        correctIndex: 0,
+        hint: "Ban hành vào tháng 11 năm 1987, cởi trói cho các xí nghiệp quốc doanh khỏi cơ chế bao cấp.",
+        explanation: "Tháng 11-1987, Hội đồng Bộ trưởng ban hành Quyết định 217-HĐBT trao quyền tự chủ sản xuất kinh doanh cho các doanh nghiệp nhà nước."
+      },
+      {
+        id: 66,
+        chapter: 3,
+        question: "Luật Đầu tư nước ngoài tại Việt Nam bắt đầu có hiệu lực (mở cửa thu hút vốn đầu tư trực tiếp nước ngoài) vào thời điểm nào?",
+        options: ["Tháng 1-1988", "Tháng 11-1987", "Tháng 4-1988", "Tháng 3-1989"],
+        correctIndex: 0,
+        hint: "Có hiệu lực ngay tháng đầu tiên của năm 1988 (sau khi Quốc hội thông qua cuối tháng 12-1987).",
+        explanation: "Tháng 1-1988, Luật Đầu tư nước ngoài tại Việt Nam có hiệu lực, tạo hành lang pháp lý quan trọng để thu hút vốn đầu tư trực tiếp nước ngoài (FDI)."
+      },
+      {
+        id: 67,
+        chapter: 3,
+        question: "Chính sách giao quyền sử dụng ruộng đất ổn định cho nông dân canh tác trong thời hạn 15 năm được áp dụng từ năm nào?",
+        options: ["Năm 1988", "Năm 1981", "Năm 1986", "Năm 1990"],
+        correctIndex: 0,
+        hint: "Gắn liền với bước đột phá Khoán 10 trong nông nghiệp năm 1988.",
+        explanation: "Từ năm 1988, nông dân được giao quyền sử dụng ruộng đất ổn định lâu dài trong thời hạn 15 năm, tạo động lực mạnh mẽ để đầu tư thâm canh."
+      },
+      {
+        id: 68,
+        chapter: 3,
+        question: "Do thiên tai và khó khăn lương thực đầu thời kỳ đổi mới, Việt Nam phải nhập khẩu 45 vạn tấn gạo vào năm nào?",
+        options: ["Năm 1988", "Năm 1986", "Năm 1989", "Năm 1990"],
+        correctIndex: 0,
+        hint: "Diễn ra vào năm 1988, ngay trước khi Việt Nam trở thành nước xuất khẩu gạo năm 1989.",
+        explanation: "Năm 1988, Việt Nam vẫn phải nhập khẩu 45 vạn tấn gạo để cứu đói, nhưng nhờ Nghị quyết 10 (Khoán 10), chỉ một năm sau (1989) nước ta đã xuất khẩu được gạo."
+      },
+      {
+        id: 69,
+        chapter: 3,
+        question: "Bộ Chính trị ban hành Nghị quyết 10 (Khoán 10), khẳng định hộ nông dân là đơn vị kinh tế tự chủ trong nông nghiệp vào thời điểm nào?",
+        options: ["Tháng 4-1988", "Tháng 1-1981", "Tháng 1-1988", "Cuối năm 1988"],
+        correctIndex: 0,
+        hint: "Ban hành vào tháng 4 năm 1988, tạo bước ngoặt giải phóng sức sản xuất ở nông thôn.",
+        explanation: "Tháng 4-1988, Bộ Chính trị ban hành Nghị quyết 10-NQ/TW (Khoán 10), thừa nhận hộ nông dân là đơn vị kinh tế tự chủ."
+      },
+      {
+        id: 70,
+        chapter: 3,
+        question: "Chế độ phân phối bằng tem phiếu bao cấp chính thức được xóa bỏ hoàn toàn ở nước ta vào thời điểm nào?",
+        options: ["Cuối năm 1988", "Tháng 6-1985", "Tháng 4-1987", "Tháng 3-1989"],
+        correctIndex: 0,
+        hint: "Kết thúc thời kỳ 'sổ gạo, tem phiếu' vào cuối năm 1988.",
+        explanation: "Cuối năm 1988, chế độ phân phối bằng tem phiếu bao cấp chính thức bị xóa bỏ, chuyển sang lưu thông hàng hóa theo cơ chế thị trường."
+      },
+      {
+        id: 71,
+        chapter: 3,
+        question: "Hội nghị Trung ương 6 (khóa VI) đề ra 6 nguyên tắc chỉ đạo công cuộc đổi mới và lần đầu tiên chính thức dùng thuật ngữ \"Hệ thống chính trị\" họp vào thời điểm nào?",
+        options: ["Tháng 3-1989", "Tháng 4-1988", "Tháng 6-1991", "Tháng 1-1994"],
+        correctIndex: 0,
+        hint: "Họp vào tháng 3 năm 1989 nhằm giữ vững định hướng XHCN trước biến động phức tạp của các nước XHCN Đông Âu.",
+        explanation: "Tháng 3-1989, Hội nghị Trung ương 6 (khóa VI) đề ra 6 nguyên tắc chỉ đạo công cuộc đổi mới, giữ vững định hướng xã hội chủ nghĩa và lần đầu tiên chính thức dùng khái niệm 'Hệ thống chính trị'."
+      },
+      {
+        id: 72,
+        chapter: 3,
+        question: "Tỷ lệ lạm phát ở Việt Nam giảm mạnh từ mức phi mã ba con số xuống còn 67,4% vào năm nào?",
+        options: ["Năm 1990", "Năm 1986", "Năm 1988", "Năm 1995"],
+        correctIndex: 0,
+        hint: "Năm cuối cùng của kế hoạch 5 năm 1986–1990, trước thềm Đại hội VII.",
+        explanation: "Năm 1990, lạm phát ở Việt Nam được kiềm chế đáng kể, giảm từ 774% (năm 1986) xuống còn 67,4%."
+      },
+      {
+        id: 73,
+        chapter: 3,
+        question: "Đại hội đại biểu toàn quốc lần thứ VII của Đảng thông qua Cương lĩnh 1991, khẳng định tư tưởng Hồ Chí Minh là nền tảng tư tưởng và bầu đồng chí Đỗ Mười làm Tổng Bí thư diễn ra từ ngày nào?",
+        options: ["24-6 đến 27-6-1991", "15-12-1986", "28-6-1996", "19-4-2001"],
+        correctIndex: 0,
+        hint: "Diễn ra vào cuối tháng 6 năm 1991 tại Thủ đô Hà Nội.",
+        explanation: "Từ ngày 24-6 đến 27-6-1991, Đại hội VII của Đảng thông qua Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH (Cương lĩnh 1991), khẳng định chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh là nền tảng tư tưởng của Đảng."
+      },
+      {
+        id: 74,
+        chapter: 3,
+        question: "Việt Nam và Trung Quốc chính thức bình thường hóa quan hệ ngoại giao vào thời điểm nào?",
+        options: ["Tháng 11-1991", "17-2-1979", "28-7-1995", "Tháng 1-1994"],
+        correctIndex: 0,
+        hint: "Diễn ra vào tháng 11 năm 1991 sau cuộc gặp cấp cao tại Thành Đô (Trung Quốc).",
+        explanation: "Tháng 11-1991, Việt Nam và Trung Quốc chính thức bình thường hóa quan hệ ngoại giao, mở ra giai đoạn hợp tác mới giữa hai nước."
+      },
+      {
+        id: 75,
+        chapter: 3,
+        question: "Hội nghị đại biểu toàn quốc giữa nhiệm kỳ khóa VII của Đảng chỉ ra 4 nguy cơ thách thức lớn đối với cách mạng Việt Nam họp vào thời điểm nào?",
+        options: ["Tháng 1-1994", "Tháng 3-1989", "28-6-1996", "Tháng 6-1997"],
+        correctIndex: 0,
+        hint: "Họp vào tháng đầu tiên của năm 1994, chỉ ra 4 nguy cơ: tụt hậu xa hơn về kinh tế, chệch hướng XHCN, tham nhũng quan liêu, 'diễn biến hòa bình'.",
+        explanation: "Tháng 1-1994, Hội nghị đại biểu toàn quốc giữa nhiệm kỳ khóa VII chỉ ra 4 nguy cơ thách thức lớn đối với cách mạng Việt Nam và khẳng định xây dựng Nhà nước pháp quyền XHCN."
+      },
+      {
+        id: 76,
+        chapter: 3,
+        question: "Việt Nam kiềm chế lạm phát xuống còn 12,7% và đạt tốc độ tăng trưởng GDP 8,2% (vượt kế hoạch 5,5–6,5%) vào năm nào?",
+        options: ["Năm 1995", "Năm 1990", "Năm 1986", "Năm 1998"],
+        correctIndex: 0,
+        hint: "Năm kết thúc kế hoạch 5 năm 1991–1995, đưa đất nước cơ bản ra khỏi khủng hoảng kinh tế - xã hội.",
+        explanation: "Năm 1995, Việt Nam đạt mức tăng trưởng GDP 8,2% và kiềm chế lạm phát xuống còn 12,7%, hoàn thành vượt mức kế hoạch 5 năm 1991–1995."
+      },
+      {
+        id: 77,
+        chapter: 3,
+        question: "Việt Nam chính thức gia nhập và trở thành thành viên của Hiệp hội các quốc gia Đông Nam Á (ASEAN) vào ngày tháng năm nào?",
+        options: ["28-7-1995", "Tháng 11-1991", "28-6-1996", "Tháng 11-2006"],
+        correctIndex: 0,
+        hint: "Diễn ra vào cuối tháng 7 năm 1995 tại Hội nghị Ngoại trưởng ASEAN ở Brunei.",
+        explanation: "Ngày 28-7-1995, Việt Nam chính thức gia nhập Hiệp hội các quốc gia Đông Nam Á (ASEAN), đánh dấu bước hội nhập khu vực quan trọng."
+      },
+      {
+        id: 78,
+        chapter: 3,
+        question: "Đại hội đại biểu toàn quốc lần thứ VIII của Đảng đánh dấu bước chuyển sang thời kỳ đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước khai mạc vào ngày nào?",
+        options: ["28-6-1996", "24-6-1991", "19-4-2001", "28-7-1995"],
+        correctIndex: 0,
+        hint: "Khai mạc vào cuối tháng 6 năm 1996 tại Hà Nội, đồng chí Đỗ Mười tiếp tục được bầu làm Tổng Bí thư.",
+        explanation: "Ngày 28-6-1996, Đại hội VIII của Đảng khai mạc, tổng kết 10 năm đổi mới và đưa đất nước chuyển sang thời kỳ đẩy mạnh công nghiệp hóa, hiện đại hóa."
+      },
+      {
+        id: 79,
+        chapter: 3,
+        question: "Đồng chí Lê Khả Phiêu được Ban Chấp hành Trung ương Đảng (khóa VIII) bầu giữ chức Tổng Bí thư vào năm nào?",
+        options: ["Năm 1997", "Năm 1996", "Năm 1998", "Năm 2001"],
+        correctIndex: 0,
+        hint: "Được bầu tại Hội nghị Trung ương 4 (khóa VIII) vào tháng 12 năm 1997.",
+        explanation: "Cuối năm 1997 (Hội nghị Trung ương 4 khóa VIII), đồng chí Lê Khả Phiêu được bầu giữ chức Tổng Bí thư Ban Chấp hành Trung ương Đảng."
+      },
+      {
+        id: 80,
+        chapter: 3,
+        question: "Hội nghị Trung ương lần thứ 3 (khóa VIII) về chiến lược cán bộ thời kỳ đẩy mạnh công nghiệp hóa, hiện đại hóa họp vào thời điểm nào?",
+        options: ["Tháng 6-1997", "Tháng 2-1998", "Tháng 7-1998", "Tháng 1-1994"],
+        correctIndex: 0,
+        hint: "Họp vào giữa năm 1997, đề ra chiến lược công tác cán bộ thời kỳ đẩy mạnh CNH, HĐH.",
+        explanation: "Tháng 6-1997, Hội nghị Trung ương 3 (khóa VIII) ban hành Nghị quyết về chiến lược cán bộ thời kỳ đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước."
+      },
+      {
+        id: 81,
+        chapter: 3,
+        question: "Bộ Chính trị ban hành Chỉ thị 30-CT/TW về xây dựng và thực hiện Quy chế dân chủ ở cơ sở nhằm khắc phục tình trạng mất dân chủ ở một số địa phương vào thời gian nào?",
+        options: ["Tháng 2-1998", "Tháng 6-1997", "Tháng 7-1998", "Tháng 3-2002"],
+        correctIndex: 0,
+        hint: "Ban hành vào tháng 2 năm 1998 với phương châm 'Dân biết, dân bàn, dân làm, dân kiểm tra'.",
+        explanation: "Tháng 2-1998, Bộ Chính trị ban hành Chỉ thị 30-CT/TW về xây dựng và thực hiện Quy chế dân chủ ở cơ sở để phát huy quyền làm chủ của nhân dân."
+      },
+      {
+        id: 82,
+        chapter: 3,
+        question: "Hội nghị Trung ương lần thứ 5 (khóa VIII) ban hành Nghị quyết xây dựng và phát triển nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc (\"Tuyên ngôn văn hóa\") vào thời gian nào?",
+        options: ["Tháng 7-1998", "Tháng 6-1997", "Tháng 2-1998", "Tháng 3-2002"],
+        correctIndex: 0,
+        hint: "Họp vào tháng 7 năm 1998, khẳng định văn hóa là nền tảng tinh thần của xã hội, vừa là mục tiêu vừa là động lực phát triển.",
+        explanation: "Tháng 7-1998, Hội nghị Trung ương 5 (khóa VIII) ban hành Nghị quyết về xây dựng và phát triển nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc."
+      },
+      {
+        id: 83,
+        chapter: 3,
+        question: "Đại hội đại biểu toàn quốc lần thứ IX của Đảng xác định mô hình kinh tế thị trường định hướng xã hội chủ nghĩa và bầu đồng chí Nông Đức Mạnh làm Tổng Bí thư khai mạc vào ngày nào?",
+        options: ["19-4-2001", "28-6-1996", "18-4-2006", "12-1-2011"],
+        correctIndex: 0,
+        hint: "Đại hội đầu tiên của thế kỷ XXI, khai mạc vào ngày 19 tháng 4 năm 2001.",
+        explanation: "Ngày 19-4-2001, Đại hội IX của Đảng khai mạc, xác định mô hình kinh tế tổng quát của nước ta trong thời kỳ quá độ là nền kinh tế thị trường định hướng xã hội chủ nghĩa và bầu đồng chí Nông Đức Mạnh làm Tổng Bí thư."
+      },
+      {
+        id: 84,
+        chapter: 3,
+        question: "Hội nghị Trung ương lần thứ 5 (khóa IX) khẳng định kinh tế tư nhân là một bộ phận cấu thành quan trọng của nền kinh tế quốc dân họp vào thời gian nào?",
+        options: ["Tháng 3-2002", "19-4-2001", "18-4-2006", "Tháng 7-1998"],
+        correctIndex: 0,
+        hint: "Họp vào tháng 3 năm 2002, mở đường cho sự phát triển mạnh mẽ của khu vực kinh tế tư nhân.",
+        explanation: "Tháng 3-2002, Hội nghị Trung ương 5 (khóa IX) khẳng định kinh tế tư nhân là bộ phận cấu thành quan trọng của nền kinh tế quốc dân."
+      },
+      {
+        id: 85,
+        chapter: 3,
+        question: "Đại hội đại biểu toàn quốc lần thứ X của Đảng cho phép đảng viên làm kinh tế tư nhân và bổ sung đặc trưng của chủ nghĩa xã hội khai mạc vào ngày nào?",
+        options: ["18-4-2006", "19-4-2001", "Tháng 11-2006", "12-1-2011"],
+        correctIndex: 0,
+        hint: "Khai mạc vào ngày 18 tháng 4 năm 2006 tại Hà Nội.",
+        explanation: "Ngày 18-4-2006, Đại hội X của Đảng khai mạc, cho phép đảng viên làm kinh tế tư nhân không giới hạn quy mô và bổ sung các đặc trưng của xã hội xã hội chủ nghĩa."
+      },
+      {
+        id: 86,
+        chapter: 3,
+        question: "Việt Nam chính thức được kết nạp trở thành thành viên thứ 150 của Tổ chức Thương mại Thế giới (WTO) vào thời điểm nào?",
+        options: ["Tháng 11-2006", "18-4-2006", "28-7-1995", "Tháng 7-2008"],
+        correctIndex: 0,
+        hint: "Sự kiện hội nhập kinh tế quốc tế sâu rộng diễn ra vào tháng 11 năm 2006 (ngày 7-11-2006).",
+        explanation: "Tháng 11-2006, Việt Nam chính thức trở thành thành viên thứ 150 của Tổ chức Thương mại Thế giới (WTO)."
+      },
+      {
+        id: 87,
+        chapter: 3,
+        question: "Hội nghị Trung ương 7 (khóa X) ban hành Nghị quyết về tăng cường sự lãnh đạo của Đảng đối với công tác thanh niên, khẳng định \"Xây dựng Đoàn vững mạnh là xây dựng Đảng trước một bước\" vào thời gian nào?",
+        options: ["Tháng 7-2008", "Tháng 11-2006", "12-1-2011", "Tháng 1-2012"],
+        correctIndex: 0,
+        hint: "Họp vào tháng 7 năm 2008, nhấn mạnh vai trò xung kích của thanh niên và tổ chức Đoàn.",
+        explanation: "Tháng 7-2008, Hội nghị Trung ương 7 (khóa X) khẳng định: 'Xây dựng Đoàn vững mạnh là nội dung quan trọng trong công tác xây dựng Đảng, là xây dựng Đảng trước một bước'."
+      },
+      {
+        id: 88,
+        chapter: 3,
+        question: "Đại hội đại biểu toàn quốc lần thứ XI của Đảng thông qua Cương lĩnh 2011 và bầu đồng chí Nguyễn Phú Trọng làm Tổng Bí thư khai mạc vào ngày nào?",
+        options: ["12-1-2011", "18-4-2006", "21-1-2016", "Tháng 1-2012"],
+        correctIndex: 0,
+        hint: "Khai mạc vào ngày 12 tháng 1 năm 2011 tại Hà Nội.",
+        explanation: "Ngày 12-1-2011, Đại hội XI của Đảng khai mạc, thông qua Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH (bổ sung, phát triển năm 2011) và bầu đồng chí Nguyễn Phú Trọng làm Tổng Bí thư."
+      },
+      {
+        id: 89,
+        chapter: 3,
+        question: "Quyết định thành lập Ban Chỉ đạo Trung ương về phòng, chống tham nhũng và lập lại Ban Nội chính Trung ương được ban hành vào thời điểm nào?",
+        options: ["Tháng 1-2012", "12-1-2011", "Tháng 10-2012", "Tháng 10-2016"],
+        correctIndex: 0,
+        hint: "Diễn ra vào đầu năm 2012, thể hiện quyết tâm phòng, chống tham nhũng, tiêu cực của Đảng.",
+        explanation: "Tháng 1-2012, Trung ương quyết định thành lập Ban Chỉ đạo Trung ương về phòng, chống tham nhũng trực thuộc Bộ Chính trị và lập lại Ban Nội chính Trung ương."
+      },
+      {
+        id: 90,
+        chapter: 3,
+        question: "Tại Hội nghị Trung ương 6 (khóa XI), Bộ Chính trị, Ban Bí thư đã nghiêm túc tự phê bình và thành thật nhận lỗi trước Ban Chấp hành Trung ương về những khuyết điểm trong công tác xây dựng Đảng vào thời điểm nào?",
+        options: ["Tháng 10-2012", "Tháng 1-2012", "Tháng 10-2016", "21-1-2016"],
+        correctIndex: 0,
+        hint: "Họp vào tháng 10 năm 2012 kiểm điểm việc thực hiện Nghị quyết Trung ương 4 khóa XI.",
+        explanation: "Tháng 10-2012, tại Hội nghị Trung ương 6 (khóa XI), Bộ Chính trị, Ban Bí thư đã nghiêm túc tự phê bình và thành thật nhận lỗi trước Ban Chấp hành Trung ương về những khuyết điểm trong công tác xây dựng Đảng."
+      },
+      {
+        id: 91,
+        chapter: 3,
+        question: "Đại hội đại biểu toàn quốc lần thứ XII của Đảng (đồng chí Nguyễn Phú Trọng tái đắc cử Tổng Bí thư, đề ra 6 nhiệm vụ trọng tâm) khai mạc vào ngày nào?",
+        options: ["21-1-2016", "12-1-2011", "Tháng 10-2016", "Năm 2021"],
+        correctIndex: 0,
+        hint: "Khai mạc vào ngày 21 tháng 1 năm 2016 tại Hà Nội.",
+        explanation: "Ngày 21-1-2016, Đại hội XII của Đảng khai mạc, đề ra 6 nhiệm vụ trọng tâm nhiệm kỳ 2016–2021 và đồng chí Nguyễn Phú Trọng tái đắc cử Tổng Bí thư."
+      },
+      {
+        id: 92,
+        chapter: 3,
+        question: "Đại hội đại biểu toàn quốc lần thứ XIII của Đảng (đồng chí Nguyễn Phú Trọng tiếp tục được bầu làm Tổng Bí thư) diễn ra vào năm nào?",
+        options: ["Năm 2021", "Năm 2016", "Năm 2026", "Năm 2011"],
+        correctIndex: 0,
+        hint: "Diễn ra vào đầu năm 2021, đề ra tầm nhìn phát triển đất nước đến năm 2030 và 2045.",
+        explanation: "Năm 2021, Đại hội đại biểu toàn quốc lần thứ XIII của Đảng diễn ra thành công tốt đẹp, đồng chí Nguyễn Phú Trọng tiếp tục được bầu làm Tổng Bí thư."
+      },
+      {
+        id: 93,
+        chapter: 3,
+        question: "Đại hội đại biểu toàn quốc lần thứ XIV của Đảng (gắn với vai trò Tổng Bí thư Tô Lâm trong tài liệu ôn tập) diễn ra vào năm nào?",
+        options: ["Năm 2026", "Năm 2021", "Năm 2016", "Năm 2030"],
+        correctIndex: 0,
+        hint: "Cột mốc Đại hội Đảng theo chu kỳ 5 năm sau Đại hội XIII (2021).",
+        explanation: "Năm 2026 là cột mốc Đại hội đại biểu toàn quốc lần thứ XIV của Đảng Cộng sản Việt Nam (gắn với vai trò Tổng Bí thư Tô Lâm trong tài liệu ôn tập)."
+      },
+      {
+        id: 94,
+        chapter: 3,
+        question: "Đại hội nào của Đảng vào tháng 12-1976 đã đổi tên Đảng thành Đảng Cộng sản Việt Nam và đề ra đường lối cách mạng xã hội chủ nghĩa trên phạm vi cả nước?",
+        options: ["Đại hội đại biểu toàn quốc lần thứ IV", "Đại hội đại biểu toàn quốc lần thứ V", "Đại hội đại biểu toàn quốc lần thứ VI", "Đại hội đại biểu toàn quốc lần thứ III"],
+        correctIndex: 0,
+        hint: "Đại hội đầu tiên sau khi đất nước thống nhất hoàn toàn.",
+        explanation: "Đại hội đại biểu toàn quốc lần thứ IV (tháng 12-1976) đổi tên Đảng thành Đảng Cộng sản Việt Nam và đề ra đường lối cách mạng xã hội chủ nghĩa trên phạm vi cả nước."
+      },
+      {
+        id: 95,
+        chapter: 3,
+        question: "Văn kiện nào ban hành vào tháng 1-1981 đã thực hiện khoán sản phẩm cuối cùng đến nhóm và người lao động trong nông nghiệp?",
+        options: ["Chỉ thị 100-CT/TW (Khoán 100)", "Nghị quyết 10 (Khoán 10)", "Hội nghị Trung ương 6 (khóa IV)", "Hội nghị Trung ương 8 (khóa V)"],
+        correctIndex: 0,
+        hint: "Văn kiện mang số hiệu 100 ban hành đầu năm 1981.",
+        explanation: "Chỉ thị 100-CT/TW (Khoán 100) ban hành tháng 1-1981 thực hiện khoán sản phẩm cuối cùng đến nhóm và người lao động trong nông nghiệp."
+      },
+      {
+        id: 96,
+        chapter: 3,
+        question: "Đại hội nào của Đảng vào tháng 12-1986 được xem là bước ngoặt lịch sử khởi xướng đường lối đổi mới toàn diện tư duy, cơ cấu kinh tế và cơ chế quản lý?",
+        options: ["Đại hội đại biểu toàn quốc lần thứ VI", "Đại hội đại biểu toàn quốc lần thứ V", "Đại hội đại biểu toàn quốc lần thứ VII", "Đại hội đại biểu toàn quốc lần thứ IV"],
+        correctIndex: 0,
+        hint: "Đại hội bầu đồng chí Nguyễn Văn Linh làm Tổng Bí thư.",
+        explanation: "Đại hội đại biểu toàn quốc lần thứ VI (tháng 12-1986) khởi xướng đường lối đổi mới toàn diện đất nước, mở ra bước ngoặt phát triển mới."
+      },
+      {
+        id: 97,
+        chapter: 3,
+        question: "Văn kiện nào được thông qua vào tháng 6-1991 lần đầu tiên khẳng định chủ nghĩa Mác – Lênin và tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng?",
+        options: ["Cương lĩnh năm 1991 (Đại hội VII)", "Cương lĩnh năm 2011 (Đại hội XI)", "Luận cương chính trị năm 1930", "Chính cương vắn tắt năm 1930"],
+        correctIndex: 0,
+        hint: "Văn kiện cương lĩnh được thông qua tại Đại hội VII (tháng 6-1991).",
+        explanation: "Cương lĩnh năm 1991 (Đại hội VII) lần đầu tiên khẳng định Đảng lấy chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho hành động."
+      },
+      {
+        id: 98,
+        chapter: 3,
+        question: "Hội nghị nào của Đảng vào tháng 1-1994 lần đầu tiên khẳng định xây dựng Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam của nhân dân, do nhân dân, vì nhân dân?",
+        options: ["Hội nghị đại biểu toàn quốc giữa nhiệm kỳ khóa VII", "Hội nghị Trung ương 6 (khóa VI)", "Hội nghị Trung ương 3 (khóa VIII)", "Hội nghị Trung ương 5 (khóa VIII)"],
+        correctIndex: 0,
+        hint: "Hội nghị giữa nhiệm kỳ khóa VII diễn ra đầu năm 1994.",
+        explanation: "Hội nghị đại biểu toàn quốc giữa nhiệm kỳ khóa VII (tháng 1-1994) chỉ ra 4 nguy cơ lớn và lần đầu tiên khẳng định xây dựng Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam."
+      },
+      {
+        id: 99,
+        chapter: 3,
+        question: "Văn kiện nào được thông qua vào tháng 1-2011 đã bổ sung, phát triển Cương lĩnh 1991 với 8 đặc trưng, 8 phương hướng cơ bản và 8 mối quan hệ lớn?",
+        options: ["Cương lĩnh năm 2011 (Đại hội XI)", "Cương lĩnh năm 1991 (Đại hội VII)", "Nghị quyết Trung ương 4 (khóa XII)", "Văn kiện Đại hội XII"],
+        correctIndex: 0,
+        hint: "Văn kiện cương lĩnh được thông qua tại Đại hội XI (tháng 1-2011).",
+        explanation: "Cương lĩnh năm 2011 (Đại hội XI) bổ sung, phát triển Cương lĩnh 1991, xác định 8 đặc trưng của CNXH, 8 phương hướng cơ bản và 8 mối quan hệ lớn cần giải quyết."
+      },
+      {
+        id: 100,
+        chapter: 3,
+        question: "Nghị quyết Trung ương 4 (khóa XII) nhận diện 27 biểu hiện suy thoái về tư tưởng chính trị, đạo đức, lối sống, \"tự diễn biến\", \"tự chuyển hóa\" trong nội bộ được ban hành vào thời điểm nào?",
+        options: ["Tháng 10-2016", "21-1-2016", "Tháng 10-2012", "Tháng 1-2012"],
+        correctIndex: 0,
+        hint: "Ban hành vào tháng 10 năm 2016 (ngày 30-10-2016), trở thành vũ khí sắc bén trong công tác xây dựng, chỉnh đốn Đảng.",
+        explanation: "Tháng 10-2016, Hội nghị Trung ương 4 (khóa XII) ban hành Nghị quyết nhận diện 27 biểu hiện suy thoái về tư tưởng chính trị, đạo đức, lối sống, 'tự diễn biến', 'tự chuyển hóa'."
+      },
+      {
+        id: 101,
+        chapter: 3,
+        question: "Đồng chí nào giữ cương vị Tổng Bí thư của Đảng từ Đại hội IV (1976) qua Đại hội V (1982), trực tiếp chỉ đạo đất nước vượt qua thời kỳ khó khăn 1975–1986?",
+        options: ["Lê Duẩn", "Trường Chinh", "Nguyễn Văn Linh", "Đỗ Mười"],
+        correctIndex: 0,
+        hint: "Vị Tổng Bí thư lãnh đạo Đảng suốt từ năm 1960 đến tháng 7-1986.",
+        explanation: "Đồng chí Lê Duẩn giữ cương vị Tổng Bí thư của Đảng từ Đại hội IV (1976) qua Đại hội V (1982), chỉ đạo đất nước vượt qua thời kỳ đầy thử thách 1975–1986."
+      },
+      {
+        id: 102,
+        chapter: 3,
+        question: "Đồng chí nào giữ chức Tổng Bí thư từ tháng 7-1986 đến tháng 12-1986, chủ trì Hội nghị Bộ Chính trị tháng 8-1986 (bước đột phá thứ ba) chuẩn bị trực tiếp cho Đại hội VI?",
+        options: ["Trường Chinh", "Lê Duẩn", "Nguyễn Văn Linh", "Phạm Văn Đồng"],
+        correctIndex: 0,
+        hint: "Được bầu làm Tổng Bí thư tại Hội nghị bất thường tháng 7-1986 sau khi đồng chí Lê Duẩn qua đời.",
+        explanation: "Đồng chí Trường Chinh giữ chức Tổng Bí thư từ tháng 7-1986 đến tháng 12-1986, chủ trì Hội nghị Bộ Chính trị tháng 8-1986 (bước đột phá thứ ba) mở đường cho Đại hội VI."
+      },
+      {
+        id: 103,
+        chapter: 3,
+        question: "Đồng chí nào được bầu làm Tổng Bí thư tại Đại hội VI (1986–1991), người tiên phong khởi xướng công cuộc đổi mới toàn diện với loạt bài \"Những việc cần làm ngay\"?",
+        options: ["Nguyễn Văn Linh", "Trường Chinh", "Đỗ Mười", "Lê Khả Phiêu"],
+        correctIndex: 0,
+        hint: "Tác giả của loạt bài 'Những việc cần làm ngay' ký bút danh N.V.L.",
+        explanation: "Đồng chí Nguyễn Văn Linh được bầu làm Tổng Bí thư tại Đại hội VI (1986–1991), người kiên định và sáng tạo khởi xướng công cuộc đổi mới toàn diện đất nước."
+      },
+      {
+        id: 104,
+        chapter: 3,
+        question: "Đồng chí nào giữ chức Tổng Bí thư giai đoạn 1991–1997, gắn liền với Đại hội VII (thông qua Cương lĩnh 1991) và Đại hội VIII (đẩy mạnh CNH, HĐH)?",
+        options: ["Đỗ Mười", "Nguyễn Văn Linh", "Lê Khả Phiêu", "Nông Đức Mạnh"],
+        correctIndex: 0,
+        hint: "Vị Tổng Bí thư lãnh đạo đất nước trong giai đoạn Việt Nam bình thường hóa quan hệ với Trung Quốc, Mỹ và gia nhập ASEAN.",
+        explanation: "Đồng chí Đỗ Mười giữ chức Tổng Bí thư giai đoạn 1991–1997, gắn liền với Đại hội VII (1991), Đại hội VIII (1996) và việc thông qua Cương lĩnh 1991."
+      },
+      {
+        id: 105,
+        chapter: 3,
+        question: "Đồng chí nào giữ chức Tổng Bí thư từ năm 2011 (qua các kỳ Đại hội XI, XII, XIII), chỉ đạo thực hiện Cương lĩnh 2011 và các Nghị quyết Trung ương 4 về xây dựng, chỉnh đốn Đảng?",
+        options: ["Nguyễn Phú Trọng", "Nông Đức Mạnh", "Tô Lâm", "Đỗ Mười"],
+        correctIndex: 0,
+        hint: "Người khởi xướng và chỉ đạo quyết liệt công cuộc đấu tranh phòng, chống tham nhũng, tiêu cực 'không có vùng cấm, không có ngoại lệ'.",
+        explanation: "Đồng chí Nguyễn Phú Trọng giữ chức Tổng Bí thư từ năm 2011 qua các kỳ Đại hội XI, XII, XIII, chỉ đạo thực hiện Cương lĩnh 2011 và các Nghị quyết Trung ương 4 về xây dựng, chỉnh đốn Đảng."
+      }
+    ];
+
+    // =========================================================================
+    // 2. QUẢN LÝ TRẠNG THÁI ỨNG DỤNG (STATE)
+    // =========================================================================
+    const state = {
+      topic: 'all',               // 'ch2' | 'ch3' | 'all'
+      mode: 'practice',           // 'practice' | 'exam'
+      statusFilter: 'all',        // 'all' | 'unanswered' | 'flagged' | 'wrong'
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      activeQuestions: [],        // Danh sách câu hỏi thuộc chuyên đề đang chọn (đã xử lý trộn)
+      filteredIndices: [],        // Danh sách index trong activeQuestions thỏa mãn statusFilter
+      currentPos: 0,              // Vị trí hiện tại trong filteredIndices
+      userAnswers: {},            // { questionId: selectedOptionText }
+      flaggedIds: new Set(),      // Tập hợp questionId bị đánh dấu cờ vàng
+      showHint: false,            // Hiển thị gợi ý ở câu hiện tại
+      submittedTopics: {          // Trạng thái đã nộp bài riêng theo từng chuyên đề
+        ch2: false,
+        ch3: false,
+        all: false
+      },
+      timerSeconds: 0,
+      timerInterval: null
+    };
+
+    // =========================================================================
+    // 3. CÁC HÀM TIỆN ÍCH (SHUFFLE, TOAST, MODAL, FORMAT TIME, BOTTOM SHEET)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+      const secs = (totalSeconds % 60).toString().padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        info: 'bg-slate-800 text-white border-slate-700',
+        success: 'bg-emerald-700 text-white border-emerald-600',
+        warning: 'bg-partyGold-600 text-white border-partyGold-500',
+        error: 'bg-rose-700 text-white border-rose-600'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-0 opacity-100 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span class="flex-1">${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function openConfirmModal({ title, message, confirmText = 'Đồng ý', onConfirm }) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      confirmBtn.textContent = confirmText;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        confirmBtn.onclick = null;
+      };
+
+      document.getElementById('modal-cancel-btn').onclick = cleanup;
+      confirmBtn.onclick = () => {
+        cleanup();
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+    }
+
+    function openMobileDrawer() {
+      const sidebar = document.getElementById('nav-sidebar');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      sidebar.classList.remove('translate-y-full');
+      backdrop.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden', 'lg:overflow-auto');
+
+      // Tự động cuộn lưới câu hỏi tới vị trí câu hiện tại
+      setTimeout(() => {
+        const activeCell = document.querySelector('#question-grid [data-current="true"]');
+        if (activeCell) {
+          activeCell.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      }, 150);
+    }
+
+    function closeMobileDrawer() {
+      const sidebar = document.getElementById('nav-sidebar');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      sidebar.classList.add('translate-y-full');
+      backdrop.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden', 'lg:overflow-auto');
+    }
+
+    function closeMobileToolsMenu() {
+      document.getElementById('mobile-tools-menu').classList.add('hidden');
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+      const secs = (totalSeconds % 60).toString().padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        info: 'bg-slate-800 text-white border-slate-700',
+        success: 'bg-emerald-700 text-white border-emerald-600',
+        warning: 'bg-partyGold-600 text-white border-partyGold-500',
+        error: 'bg-rose-700 text-white border-rose-600'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-0 opacity-100 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span class="flex-1">${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function openConfirmModal({ title, message, confirmText = 'Đồng ý', onConfirm }) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      confirmBtn.textContent = confirmText;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        confirmBtn.onclick = null;
+      };
+
+      document.getElementById('modal-cancel-btn').onclick = cleanup;
+      confirmBtn.onclick = () => {
+        cleanup();
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+    }
+
+    function openMobileDrawer() {
+      const sidebar = document.getElementById('nav-sidebar');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      sidebar.classList.remove('translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeMobileDrawer() {
+      const sidebar = document.getElementById('nav-sidebar');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      sidebar.classList.add('translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 4. ĐỒNG HỒ ĐẾM GIỜ (CHẾ ĐỘ THI THỬ)
+    // =========================================================================
+    function startTimer() {
+      stopTimer();
+      state.timerSeconds = 0;
+      document.getElementById('timer-display').textContent = '00:00';
+      document.getElementById('timer-badge').classList.remove('hidden');
+      document.getElementById('timer-badge').classList.add('inline-flex');
+
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds++;
+        document.getElementById('timer-display').textContent = formatTime(state.timerSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function hideTimer() {
+      stopTimer();
+      document.getElementById('timer-badge').classList.add('hidden');
+      document.getElementById('timer-badge').classList.remove('inline-flex');
+    }
+
+    // =========================================================================
+    // 5. XÂY DỰNG BỘ CÂU HỎI & BỘ LỌC THEO CHUYÊN ĐỀ
+    // =========================================================================
+    function getTopicQuestions() {
+      if (state.topic === 'ch2') {
+        return QUESTIONS.filter(q => q.chapter === 2);
+      }
+      if (state.topic === 'ch3') {
+        return QUESTIONS.filter(q => q.chapter === 3);
+      }
+      return [...QUESTIONS];
+    }
+
+    function isTopicSubmitted() {
+      return Boolean(state.submittedTopics[state.topic]);
+    }
+
+    function buildActiveQuestions({ resetTopicAnswers = false, keepCurrentId = null } = {}) {
+      const baseList = getTopicQuestions();
+
+      if (resetTopicAnswers) {
+        baseList.forEach(q => {
+          delete state.userAnswers[q.id];
+          state.flaggedIds.delete(q.id);
+        });
+        state.submittedTopics[state.topic] = false;
+        state.statusFilter = 'all';
+        document.getElementById('result-banner').classList.add('hidden');
+      }
+
+      let prepared = baseList.map(q => ({
+        ...q,
+        correctText: q.options[q.correctIndex],
+        displayOptions: state.shuffleOptions ? shuffleArray(q.options) : [...q.options]
+      }));
+
+      if (state.shuffleQuestions) {
+        prepared = shuffleArray(prepared);
+      }
+
+      state.activeQuestions = prepared;
+      applyStatusFilter(keepCurrentId);
+
+      // Quản lý đồng hồ thi thử
+      if (state.mode === 'exam' && !isTopicSubmitted()) {
+        startTimer();
+      } else {
+        hideTimer();
+      }
+
+      // Hiển thị lại banner kết quả nếu chuyên đề này đã nộp bài trước đó
+      if (isTopicSubmitted() && !resetTopicAnswers) {
+        updateResultBannerData();
+        document.getElementById('result-banner').classList.remove('hidden');
+      } else {
+        document.getElementById('result-banner').classList.add('hidden');
+      }
+
+      renderAll();
+    }
+
+    function applyStatusFilter(preferredQuestionId = null) {
+      const submitted = isTopicSubmitted();
+      const indices = [];
+
+      state.activeQuestions.forEach((q, idx) => {
+        const ans = state.userAnswers[q.id];
+        const isAnswered = ans !== undefined;
+        const isFlagged = state.flaggedIds.has(q.id);
+        const isWrong = isAnswered ? (ans !== q.correctText) : submitted;
+
+        if (state.statusFilter === 'all') {
+          indices.push(idx);
+        } else if (state.statusFilter === 'unanswered' && !isAnswered) {
+          indices.push(idx);
+        } else if (state.statusFilter === 'flagged' && isFlagged) {
+          indices.push(idx);
+        } else if (state.statusFilter === 'wrong' && isWrong) {
+          indices.push(idx);
+        }
+      });
+
+      state.filteredIndices = indices;
+
+      if (preferredQuestionId !== null) {
+        const foundPos = state.filteredIndices.findIndex(idx => state.activeQuestions[idx].id === preferredQuestionId);
+        state.currentPos = foundPos >= 0 ? foundPos : 0;
+      } else {
+        state.currentPos = 0;
+      }
+
+      state.showHint = false;
+    }
+
+    // =========================================================================
+    // 6. RENDER GIAO DIỆN
+    // =========================================================================
+    function renderAll() {
+      updateTopicButtons();
+      updateModeButtons();
+      updateShuffleCheckboxes();
+      updateFilterCountsAndButtons();
+      updateProgress();
+      renderQuestionCard();
+      renderQuestionGrid();
+      updateSubmitButton();
+    }
+
+    function updateTopicButtons() {
+      const map = {
+        ch2: {
+          btn: document.getElementById('topic-ch2-btn'),
+          periodText: 'Chương 2: Giai đoạn 1945 – 1975 (47 câu)',
+          mobileSub: 'Chương 2: 47 câu (1945–1975)'
+        },
+        ch3: {
+          btn: document.getElementById('topic-ch3-btn'),
+          periodText: 'Chương 3: Giai đoạn 1975 – 2026 (58 câu)',
+          mobileSub: 'Chương 3: 58 câu (1975–2026)'
+        },
+        all: {
+          btn: document.getElementById('topic-all-btn'),
+          periodText: 'Tổng hợp Chương 2 & 3: 1945 – 2026 (105 câu)',
+          mobileSub: 'Tổng hợp Chương 2 & 3 (105 câu)'
+        }
+      };
+
+      Object.entries(map).forEach(([key, cfg]) => {
+        if (state.topic === key) {
+          cfg.btn.className = 'shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full md:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer border border-partyRed-700 bg-partyRed-700 text-white shadow-xs';
+          document.getElementById('header-subtitle-period').textContent = cfg.periodText;
+          document.getElementById('mobile-header-subtitle').textContent = cfg.mobileSub;
+        } else {
+          cfg.btn.className = 'shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full md:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer border border-stone-200 bg-stone-50 text-slate-700 active:bg-partyRed-50';
+        }
+      });
+    }
+
+    function updateModeButtons() {
+      const practiceBtn = document.getElementById('mode-practice-btn');
+      const examBtn = document.getElementById('mode-exam-btn');
+      const mPracticeBtn = document.getElementById('mobile-mode-practice-btn');
+      const mExamBtn = document.getElementById('mobile-mode-exam-btn');
+
+      if (state.mode === 'practice') {
+        practiceBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer bg-partyRed-700 text-white shadow-xs';
+        examBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer bg-stone-100 text-slate-700 hover:bg-stone-200';
+        mPracticeBtn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold bg-partyRed-700 text-white text-center cursor-pointer shadow-2xs';
+        mExamBtn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold bg-stone-100 text-slate-700 text-center cursor-pointer';
+      } else {
+        examBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer bg-partyRed-700 text-white shadow-xs';
+        practiceBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer bg-stone-100 text-slate-700 hover:bg-stone-200';
+        mExamBtn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold bg-partyRed-700 text-white text-center cursor-pointer shadow-2xs';
+        mPracticeBtn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold bg-stone-100 text-slate-700 text-center cursor-pointer';
+      }
+    }
+
+    function updateShuffleCheckboxes() {
+      document.getElementById('shuffle-questions-cb').checked = state.shuffleQuestions;
+      document.getElementById('mobile-shuffle-questions-cb').checked = state.shuffleQuestions;
+      document.getElementById('shuffle-options-cb').checked = state.shuffleOptions;
+      document.getElementById('mobile-shuffle-options-cb').checked = state.shuffleOptions;
+    }
+
+    function updateFilterCountsAndButtons() {
+      const submitted = isTopicSubmitted();
+      let allCount = state.activeQuestions.length;
+      let unansweredCount = 0;
+      let flaggedCount = 0;
+      let wrongCount = 0;
+
+      state.activeQuestions.forEach(q => {
+        const ans = state.userAnswers[q.id];
+        const isAnswered = ans !== undefined;
+        if (!isAnswered) unansweredCount++;
+        if (state.flaggedIds.has(q.id)) flaggedCount++;
+        if (isAnswered ? (ans !== q.correctText) : submitted) wrongCount++;
+      });
+
+      document.getElementById('count-filter-all').textContent = allCount;
+      document.getElementById('count-filter-unanswered').textContent = unansweredCount;
+      document.getElementById('count-filter-flagged').textContent = flaggedCount;
+      document.getElementById('count-filter-wrong').textContent = wrongCount;
+
+      const filterBtns = {
+        all: document.getElementById('filter-all-btn'),
+        unanswered: document.getElementById('filter-unanswered-btn'),
+        flagged: document.getElementById('filter-flagged-btn'),
+        wrong: document.getElementById('filter-wrong-btn')
+      };
+
+      Object.entries(filterBtns).forEach(([key, btn]) => {
+        if (state.statusFilter === key) {
+          btn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-partyRed-700 text-white shadow-2xs';
+        } else {
+          btn.className = 'px-2.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-stone-100 text-slate-700 active:bg-stone-200';
+        }
+      });
+
+      const filterTag = document.getElementById('filter-status-tag');
+      const filterNames = {
+        unanswered: 'Lọc: Chưa làm',
+        flagged: 'Lọc: Cờ vàng',
+        wrong: 'Lọc: Câu sai'
+      };
+      if (state.statusFilter !== 'all') {
+        filterTag.textContent = filterNames[state.statusFilter];
+        filterTag.classList.remove('hidden');
+      } else {
+        filterTag.classList.add('hidden');
+      }
+    }
+
+    function updateProgress() {
+      let answeredCount = 0;
+      state.activeQuestions.forEach(q => {
+        if (state.userAnswers[q.id] !== undefined) answeredCount++;
+      });
+      const total = state.activeQuestions.length;
+      const percent = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      document.getElementById('progress-count').textContent = `${answeredCount}/${total}`;
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+    }
+
+    function updateMobileBottomBar() {
+      const mPrevBtn = document.getElementById('mobile-prev-btn');
+      const mNextBtn = document.getElementById('mobile-next-btn');
+      const mNextLabel = document.getElementById('mobile-next-btn-label');
+      const mNextIcon = document.getElementById('mobile-next-btn-icon');
+      const mDrawerBadge = document.getElementById('mobile-drawer-badge');
+
+      const totalFiltered = state.filteredIndices.length;
+      const totalAll = state.activeQuestions.length;
+      const submitted = isTopicSubmitted();
+
+      if (totalFiltered === 0) {
+        mDrawerBadge.textContent = `0/${totalAll} câu • Bảng câu`;
+        mPrevBtn.disabled = true;
+        mNextBtn.disabled = true;
+        return;
+      }
+
+      const realIdx = state.filteredIndices[state.currentPos];
+      mDrawerBadge.textContent = `Câu ${realIdx + 1}/${totalAll} • Bảng câu`;
+      mPrevBtn.disabled = state.currentPos === 0;
+
+      const isLastQuestion = state.currentPos >= totalFiltered - 1;
+      if (isLastQuestion && !submitted) {
+        mNextBtn.disabled = false;
+        mNextLabel.textContent = 'Nộp bài';
+        mNextBtn.className = 'h-11 px-4 rounded-xl text-xs sm:text-sm font-bold bg-partyGold-500 text-partyRed-950 active:bg-partyGold-400 shadow-xs transition inline-flex items-center justify-center gap-1 shrink-0 cursor-pointer';
+        mNextIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7" />`;
+      } else {
+        mNextBtn.disabled = isLastQuestion;
+        mNextLabel.textContent = 'Tiếp';
+        mNextBtn.className = 'h-11 px-4 rounded-xl text-xs sm:text-sm font-bold bg-partyRed-700 text-white active:bg-partyRed-800 disabled:opacity-40 disabled:pointer-events-none shadow-xs transition inline-flex items-center justify-center gap-1 shrink-0 cursor-pointer';
+        mNextIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 5l7 7-7 7" />`;
+      }
+    }
+
+    function renderQuestionCard() {
+      const bodyArea = document.getElementById('question-body-area');
+      const emptyState = document.getElementById('empty-filter-state');
+
+      if (state.filteredIndices.length === 0) {
+        bodyArea.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        document.getElementById('question-number-badge').textContent = '0 câu phù hợp';
+        document.getElementById('prev-btn').disabled = true;
+        document.getElementById('next-btn').disabled = true;
+        updateMobileBottomBar();
+        return;
+      }
+
+      bodyArea.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      const realIdx = state.filteredIndices[state.currentPos];
+      const q = state.activeQuestions[realIdx];
+      const submitted = isTopicSubmitted();
+      const userAnswer = state.userAnswers[q.id];
+      const isAnswered = userAnswer !== undefined;
+      const showFeedback = (state.mode === 'practice' && isAnswered) || submitted;
+
+      // Badge số câu & chuyên đề
+      document.getElementById('question-number-badge').textContent = state.statusFilter !== 'all'
+        ? `Lọc ${state.currentPos + 1}/${state.filteredIndices.length} (Câu ${realIdx + 1})`
+        : `Câu ${realIdx + 1} / ${state.activeQuestions.length}`;
+
+      const chBadge = document.getElementById('question-chapter-badge');
+      if (q.chapter === 2) {
+        chBadge.textContent = 'Chương 2';
+        chBadge.className = 'px-2 py-1 rounded-lg bg-partyGold-100 text-partyGold-700 border border-partyGold-300/70 font-bold text-[11px] sm:text-xs';
+      } else {
+        chBadge.textContent = 'Chương 3';
+        chBadge.className = 'px-2 py-1 rounded-lg bg-partyRed-50 text-partyRed-800 border border-partyRed-200 font-bold text-[11px] sm:text-xs';
+      }
+
+      document.getElementById('question-orig-id-badge').textContent = `Mã #${q.id}`;
+
+      // Nội dung câu hỏi
+      document.getElementById('question-text').textContent = q.question;
+
+      // Nút Gợi ý
+      const hintBtn = document.getElementById('hint-btn');
+      const hintBox = document.getElementById('hint-box');
+      if (state.mode === 'exam' && !submitted) {
+        hintBtn.classList.add('hidden');
+        hintBox.classList.add('hidden');
+      } else {
+        hintBtn.classList.remove('hidden');
+        if (state.showHint) {
+          hintBox.classList.remove('hidden');
+          document.getElementById('hint-text').textContent = q.hint;
+        } else {
+          hintBox.classList.add('hidden');
+        }
+      }
+
+      // Nút đánh dấu cờ vàng
+      const flagBtn = document.getElementById('flag-btn');
+      const isFlagged = state.flaggedIds.has(q.id);
+      if (isFlagged) {
+        flagBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-partyGold-100 text-partyGold-700 border border-partyGold-400 transition inline-flex items-center gap-1 cursor-pointer';
+        document.getElementById('flag-btn-text').textContent = 'Đã gắn cờ';
+      } else {
+        flagBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-slate-600 active:bg-amber-100 border border-stone-200 transition inline-flex items-center gap-1 cursor-pointer';
+        document.getElementById('flag-btn-text').textContent = 'Cờ vàng';
+      }
+
+      // Render 4 đáp án A, B, C, D (Vùng chạm tối thiểu 54px, không dính hover trên mobile)
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.displayOptions.forEach((optText, idx) => {
+        const letter = letters[idx];
+        const isSelected = userAnswer === optText;
+        const isCorrect = optText === q.correctText;
+
+        let btnClass = 'w-full min-h-[54px] text-left px-3.5 py-3 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3 sm:gap-3.5 active:scale-[0.99] ';
+        let badgeClass = 'option-letter-badge w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 transition-colors ';
+        let statusIcon = '';
+
+        if (!showFeedback) {
+          if (isSelected) {
+            btnClass += 'border-partyRed-700 bg-partyRed-50/85 text-partyRed-950 shadow-2xs cursor-pointer';
+            badgeClass += 'bg-partyRed-700 text-white';
+          } else {
+            btnClass += 'option-btn-interactive border-stone-200 bg-white text-slate-800 cursor-pointer';
+            badgeClass += 'bg-stone-100 text-slate-700';
+          }
+        } else {
+          btnClass += 'cursor-default active:scale-100 ';
+          if (isCorrect) {
+            btnClass += 'border-emerald-500 bg-emerald-50/90 text-emerald-950 shadow-2xs';
+            badgeClass += 'bg-emerald-600 text-white';
+            statusIcon = `<span class="ml-auto px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] sm:text-xs font-bold shrink-0">✓ Đúng</span>`;
+          } else if (isSelected && !isCorrect) {
+            btnClass += 'border-rose-500 bg-rose-50/90 text-rose-950';
+            badgeClass += 'bg-rose-600 text-white';
+            statusIcon = `<span class="ml-auto px-2 py-1 rounded-lg bg-rose-600 text-white text-[11px] sm:text-xs font-bold shrink-0">✕ Bạn chọn</span>`;
+          } else {
+            btnClass += 'border-stone-200 bg-stone-50/60 text-slate-500 opacity-75';
+            badgeClass += 'bg-stone-200 text-slate-500';
+          }
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = btnClass;
+        btn.innerHTML = `
+          <span class="${badgeClass}">${letter}</span>
+          <span class="font-semibold text-[15px] sm:text-base flex-1 leading-[1.45] break-words">${optText}</span>
+          ${statusIcon}
+        `;
+
+        const canSelect = (state.mode === 'practice' && !isAnswered && !submitted) ||
+                          (state.mode === 'exam' && !submitted);
+
+        if (canSelect) {
+          btn.addEventListener('click', () => handleSelectOption(q.id, optText));
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // Hộp giải thích chi tiết
+      const expBox = document.getElementById('explanation-box');
+      if (showFeedback) {
+        expBox.classList.remove('hidden');
+        const isUserRight = userAnswer === q.correctText;
+
+        if (!isAnswered) {
+          expBox.className = 'mt-5 sm:mt-6 p-4 sm:p-5 rounded-2xl border border-amber-300 bg-amber-50/80';
+          document.getElementById('explanation-icon').className = 'w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-partyGold-600 text-white flex items-center justify-center shrink-0 font-bold text-sm';
+          document.getElementById('explanation-icon').textContent = '!';
+          document.getElementById('explanation-title').className = 'font-bold text-sm sm:text-base text-amber-950';
+          document.getElementById('explanation-title').textContent = `Chưa chọn đáp án • Đáp án đúng: ${q.correctText}`;
+        } else if (isUserRight) {
+          expBox.className = 'mt-5 sm:mt-6 p-4 sm:p-5 rounded-2xl border border-emerald-300 bg-emerald-50/80';
+          document.getElementById('explanation-icon').className = 'w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-sm';
+          document.getElementById('explanation-icon').textContent = '✓';
+          document.getElementById('explanation-title').className = 'font-bold text-sm sm:text-base text-emerald-950';
+          document.getElementById('explanation-title').textContent = 'Chính xác! Ghi nhớ rất tốt.';
+        } else {
+          expBox.className = 'mt-5 sm:mt-6 p-4 sm:p-5 rounded-2xl border border-rose-300 bg-rose-50/80';
+          document.getElementById('explanation-icon').className = 'w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 font-bold text-sm';
+          document.getElementById('explanation-icon').textContent = '✕';
+          document.getElementById('explanation-title').className = 'font-bold text-sm sm:text-base text-rose-950';
+          document.getElementById('explanation-title').textContent = `Chưa đúng! Đáp án đúng là: ${q.correctText}`;
+        }
+        document.getElementById('explanation-text').textContent = q.explanation;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('prev-btn').disabled = state.currentPos === 0;
+      document.getElementById('next-btn').disabled = state.currentPos >= state.filteredIndices.length - 1;
+      updateMobileBottomBar();
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById('question-grid');
+      grid.innerHTML = '';
+      document.getElementById('nav-count-badge').textContent = `${state.filteredIndices.length}/${state.activeQuestions.length} câu`;
+
+      const submitted = isTopicSubmitted();
+
+      state.filteredIndices.forEach((realIdx, pos) => {
+        const q = state.activeQuestions[realIdx];
+        const isCurrent = pos === state.currentPos;
+        const userAns = state.userAnswers[q.id];
+        const isAnswered = userAns !== undefined;
+        const isFlagged = state.flaggedIds.has(q.id);
+        const showResultColor = (state.mode === 'practice' && isAnswered) || submitted;
+
+        let itemClass = 'relative h-10 lg:h-9 rounded-xl font-bold text-xs flex items-center justify-center transition border cursor-pointer active:scale-95 ';
+
+        if (isCurrent) {
+          itemClass += 'bg-partyRed-700 text-white border-partyRed-800 ring-2 ring-partyGold-500 shadow-xs';
+        } else if (showResultColor) {
+          if (userAns === q.correctText) {
+            itemClass += 'bg-emerald-500 text-white border-emerald-600';
+          } else {
+            itemClass += 'bg-rose-500 text-white border-rose-600';
+          }
+        } else if (isAnswered) {
+          itemClass += 'bg-sky-100 text-sky-900 border-sky-400';
+        } else {
+          itemClass += 'bg-stone-100 text-slate-700 border-stone-200';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = itemClass;
+        btn.textContent = realIdx + 1;
+        btn.title = `Câu ${realIdx + 1} (Chương ${q.chapter})`;
+        if (isCurrent) {
+          btn.setAttribute('data-current', 'true');
+        }
+
+        if (isFlagged) {
+          const dot = document.createElement('span');
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-partyGold-500 border border-white absolute -top-1 -right-1 shadow-xs';
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => {
+          state.currentPos = pos;
+          state.showHint = false;
+          renderQuestionCard();
+          renderQuestionGrid();
+          closeMobileDrawer();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateSubmitButton() {
+      const btn = document.getElementById('submit-exam-btn');
+      const label = document.getElementById('submit-btn-text');
+
+      if (isTopicSubmitted()) {
+        label.textContent = 'Làm lại chuyên đề này';
+        btn.className = 'w-full py-3 px-4 rounded-xl font-bold text-sm text-partyRed-950 bg-partyGold-500 hover:bg-partyGold-400 shadow-md transition flex items-center justify-center gap-2 cursor-pointer';
+      } else {
+        label.textContent = 'Nộp bài & Chấm điểm';
+        btn.className = 'w-full py-3 px-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-partyRed-700 to-partyRed-800 hover:from-partyRed-800 hover:to-partyRed-900 shadow-md transition flex items-center justify-center gap-2 cursor-pointer';
+      }
+    }
+
+    // =========================================================================
+    // 7. XỬ LÝ CHỌN ĐÁP ÁN & CHẤM ĐIỂM
+    // =========================================================================
+    function handleSelectOption(questionId, optionText) {
+      state.userAnswers[questionId] = optionText;
+      updateFilterCountsAndButtons();
+      updateProgress();
+      renderQuestionCard();
+      renderQuestionGrid();
+
+      let answeredInTopic = 0;
+      state.activeQuestions.forEach(q => {
+        if (state.userAnswers[q.id] !== undefined) answeredInTopic++;
+      });
+
+      if (state.mode === 'practice' && answeredInTopic === state.activeQuestions.length && !isTopicSubmitted()) {
+        showToast(`Bạn đã hoàn thành đủ ${state.activeQuestions.length} câu! Bấm "Nộp bài & Chấm điểm" để xem tổng kết.`, 'success');
+      }
+    }
+
+    function updateResultBannerData() {
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      state.activeQuestions.forEach(q => {
+        const ans = state.userAnswers[q.id];
+        if (ans === undefined) {
+          unansweredCount++;
+        } else if (ans === q.correctText) {
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+      });
+
+      const total = state.activeQuestions.length;
+      const scoreTen = total > 0 ? ((correctCount / total) * 10).toFixed(2) : '0.00';
+      const totalWrongOrSkipped = wrongCount + unansweredCount;
+
+      document.getElementById('score-ten').textContent = scoreTen;
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('stat-unanswered').textContent = unansweredCount;
+
+      const timePart = state.mode === 'exam' ? ` trong thời gian <strong>${formatTime(state.timerSeconds)}</strong>` : '';
+      document.getElementById('score-summary-text').innerHTML =
+        `Bạn trả lời đúng <strong class="text-emerald-700">${correctCount}/${total}</strong> câu hỏi${timePart}.`;
+
+      const gradeBadge = document.getElementById('score-grade-badge');
+      const numScore = parseFloat(scoreTen);
+      if (numScore >= 9) {
+        gradeBadge.textContent = 'Xuất sắc ★';
+        gradeBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      } else if (numScore >= 7) {
+        gradeBadge.textContent = 'Khá giỏi';
+        gradeBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800';
+      } else if (numScore >= 5) {
+        gradeBadge.textContent = 'Đạt yêu cầu';
+        gradeBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+      } else {
+        gradeBadge.textContent = 'Cần ôn tập thêm';
+        gradeBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+      }
+
+      const reviewWrongBtn = document.getElementById('review-wrong-btn');
+      document.getElementById('review-wrong-label').textContent = `Ôn tập riêng câu sai (${totalWrongOrSkipped})`;
+      reviewWrongBtn.disabled = totalWrongOrSkipped === 0;
+      if (totalWrongOrSkipped === 0) {
+        reviewWrongBtn.classList.add('opacity-50', 'pointer-events-none');
+      } else {
+        reviewWrongBtn.classList.remove('opacity-50', 'pointer-events-none');
+      }
+
+      return scoreTen;
+    }
+
+    function gradeAndSubmitExam() {
+      stopTimer();
+      state.submittedTopics[state.topic] = true;
+      const scoreTen = updateResultBannerData();
+
+      document.getElementById('result-banner').classList.remove('hidden');
+      document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      renderAll();
+      showToast(`Đã chấm điểm chuyên đề! Bạn đạt ${scoreTen}/10 điểm.`, 'success');
+    }
+
+    // =========================================================================
+    // 8. GẮN SỰ KIỆN CHO TOÀN BỘ GIAO DIỆN
+    // =========================================================================
+    // 8. GẮN SỰ KIỆN CHO TOÀN BỘ GIAO DIỆN & CỬ CHỈ CẢM ỨNG MOBILE
+    // =========================================================================
+    // Chuyển đổi chuyên đề (Chương 2 / Chương 3 / Tổng hợp)
+    function switchTopic(newTopic) {
+      if (state.topic === newTopic) return;
+      state.topic = newTopic;
+      state.statusFilter = 'all';
+      document.getElementById('show-all-from-banner-btn').classList.add('hidden');
+      document.getElementById('review-wrong-btn').classList.remove('hidden');
+      buildActiveQuestions({ resetTopicAnswers: false });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const labels = {
+        ch2: 'Chuyên đề Chương 2 (47 câu: 1945–1975)',
+        ch3: 'Chuyên đề Chương 3 (58 câu: 1975–2026)',
+        all: 'Tổng hợp Chương 2 & 3 (105 câu)'
+      };
+      showToast(`Đã chuyển sang: ${labels[newTopic]}`, 'info');
+    }
+
+    document.getElementById('topic-ch2-btn').addEventListener('click', () => switchTopic('ch2'));
+    document.getElementById('topic-ch3-btn').addEventListener('click', () => switchTopic('ch3'));
+    document.getElementById('topic-all-btn').addEventListener('click', () => switchTopic('all'));
+
+    // Chuyển chế độ Luyện tập / Thi thử (dùng chung cho cả Desktop & Mobile)
+    function requestSwitchToPractice() {
+      closeMobileToolsMenu();
+      if (state.mode === 'practice') return;
+      openConfirmModal({
+        title: 'Chuyển sang chế độ Luyện tập?',
+        message: 'Chế độ Luyện tập hiển thị đáp án đúng, gợi ý ghi nhớ và giải thích ngay sau mỗi lần chọn. Bài làm hiện tại của chuyên đề sẽ được làm mới.',
+        confirmText: 'Chuyển chế độ',
+        onConfirm: () => {
+          state.mode = 'practice';
+          buildActiveQuestions({ resetTopicAnswers: true });
+          showToast('Đã chuyển sang chế độ Luyện tập từng câu.', 'info');
+        }
+      });
+    }
+
+    function requestSwitchToExam() {
+      closeMobileToolsMenu();
+      if (state.mode === 'exam') return;
+      openConfirmModal({
+        title: 'Bắt đầu chế độ Thi thử tính giờ?',
+        message: 'Đồng hồ tính giờ sẽ bắt đầu chạy. Đáp án và giải thích chỉ mở khóa sau khi bạn bấm Nộp bài. Bài làm hiện tại của chuyên đề sẽ được làm mới.',
+        confirmText: 'Bắt đầu thi thử',
+        onConfirm: () => {
+          state.mode = 'exam';
+          buildActiveQuestions({ resetTopicAnswers: true });
+          showToast('Đã bắt đầu chế độ Thi thử tính giờ!', 'info');
+        }
+      });
+    }
+
+    document.getElementById('mode-practice-btn').addEventListener('click', requestSwitchToPractice);
+    document.getElementById('mobile-mode-practice-btn').addEventListener('click', requestSwitchToPractice);
+    document.getElementById('mode-exam-btn').addEventListener('click', requestSwitchToExam);
+    document.getElementById('mobile-mode-exam-btn').addEventListener('click', requestSwitchToExam);
+
+    // Xáo trộn câu hỏi & đáp án (đồng bộ giữa Desktop & Mobile)
+    function handleToggleShuffleQuestions(checked) {
+      state.shuffleQuestions = checked;
+      buildActiveQuestions({ resetTopicAnswers: false });
+      showToast(state.shuffleQuestions ? 'Đã xáo trộn thứ tự câu hỏi.' : 'Đã khôi phục thứ tự câu hỏi chuẩn.', 'info');
+    }
+
+    function handleToggleShuffleOptions(checked) {
+      state.shuffleOptions = checked;
+      const currentQ = state.activeQuestions[state.filteredIndices[state.currentPos]];
+      buildActiveQuestions({ resetTopicAnswers: false, keepCurrentId: currentQ ? currentQ.id : null });
+      showToast(state.shuffleOptions ? 'Đã xáo trộn thứ tự đáp án A, B, C, D.' : 'Đã khôi phục thứ tự đáp án gốc.', 'info');
+    }
+
+    document.getElementById('shuffle-questions-cb').addEventListener('change', (e) => handleToggleShuffleQuestions(e.target.checked));
+    document.getElementById('mobile-shuffle-questions-cb').addEventListener('change', (e) => handleToggleShuffleQuestions(e.target.checked));
+
+    document.getElementById('shuffle-options-cb').addEventListener('change', (e) => handleToggleShuffleOptions(e.target.checked));
+    document.getElementById('mobile-shuffle-options-cb').addEventListener('change', (e) => handleToggleShuffleOptions(e.target.checked));
+
+    // Làm mới bộ đề đang làm
+    function handleResetCurrentTopic() {
+      closeMobileToolsMenu();
+      openConfirmModal({
+        title: 'Làm mới chuyên đề đang chọn?',
+        message: 'Tất cả đáp án đã chọn và cờ vàng trong chuyên đề hiện tại sẽ được xóa để làm lại từ đầu.',
+        confirmText: 'Làm mới ngay',
+        onConfirm: () => {
+          document.getElementById('show-all-from-banner-btn').classList.add('hidden');
+          document.getElementById('review-wrong-btn').classList.remove('hidden');
+          buildActiveQuestions({ resetTopicAnswers: true });
+          showToast('Đã làm mới chuyên đề hiện tại.', 'info');
+        }
+      });
+    }
+
+    document.getElementById('reset-quiz-btn').addEventListener('click', handleResetCurrentTopic);
+    document.getElementById('mobile-reset-quiz-btn').addEventListener('click', handleResetCurrentTopic);
+
+    // Menu tùy chọn nhanh trên Mobile (Mở/đóng khi chạm bên ngoài)
+    document.getElementById('mobile-tools-toggle-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('mobile-tools-menu').classList.toggle('hidden');
+    });
+
+    document.getElementById('mobile-tools-menu').addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    document.addEventListener('click', () => {
+      closeMobileToolsMenu();
+    });
+
+    // Gợi ý & Gắn cờ vàng
+    document.getElementById('hint-btn').addEventListener('click', () => {
+      state.showHint = !state.showHint;
+      renderQuestionCard();
+    });
+
+    document.getElementById('flag-btn').addEventListener('click', () => {
+      if (state.filteredIndices.length === 0) return;
+      const realIdx = state.filteredIndices[state.currentPos];
+      const q = state.activeQuestions[realIdx];
+      if (state.flaggedIds.has(q.id)) {
+        state.flaggedIds.delete(q.id);
+      } else {
+        state.flaggedIds.add(q.id);
+      }
+      applyStatusFilter(q.id);
+      renderAll();
+    });
+
+    // Bộ lọc trạng thái nhanh trong Bảng điều hướng
+    function setStatusFilter(filterKey) {
+      const currentQ = state.activeQuestions[state.filteredIndices[state.currentPos]];
+      state.statusFilter = filterKey;
+      applyStatusFilter(currentQ ? currentQ.id : null);
+      renderAll();
+    }
+
+    document.getElementById('filter-all-btn').addEventListener('click', () => setStatusFilter('all'));
+    document.getElementById('filter-unanswered-btn').addEventListener('click', () => setStatusFilter('unanswered'));
+    document.getElementById('filter-flagged-btn').addEventListener('click', () => setStatusFilter('flagged'));
+    document.getElementById('filter-wrong-btn').addEventListener('click', () => setStatusFilter('wrong'));
+    document.getElementById('empty-reset-filter-btn').addEventListener('click', () => setStatusFilter('all'));
+
+    // Nút lọc câu sai ngay trên Banner kết quả
+    document.getElementById('review-wrong-btn').addEventListener('click', () => {
+      setStatusFilter('wrong');
+      document.getElementById('review-wrong-btn').classList.add('hidden');
+      document.getElementById('show-all-from-banner-btn').classList.remove('hidden');
+      showToast('Đang hiển thị riêng các câu làm sai / chưa trả lời.', 'warning');
+    });
+
+    document.getElementById('show-all-from-banner-btn').addEventListener('click', () => {
+      setStatusFilter('all');
+      document.getElementById('show-all-from-banner-btn').classList.add('hidden');
+      document.getElementById('review-wrong-btn').classList.remove('hidden');
+    });
+
+    // Điều hướng Câu trước / Câu tiếp theo (Dùng chung cho Desktop, Bottom Bar và Swipe)
+    function goToPrevQuestion() {
+      if (state.currentPos > 0) {
+        state.currentPos--;
+        state.showHint = false;
+        renderQuestionCard();
+        renderQuestionGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function goToNextQuestion() {
+      if (state.currentPos < state.filteredIndices.length - 1) {
+        state.currentPos++;
+        state.showHint = false;
+        renderQuestionCard();
+        renderQuestionGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', goToPrevQuestion);
+    document.getElementById('mobile-prev-btn').addEventListener('click', goToPrevQuestion);
+
+    document.getElementById('next-btn').addEventListener('click', goToNextQuestion);
+    document.getElementById('mobile-next-btn').addEventListener('click', () => {
+      const isLastQuestion = state.currentPos >= state.filteredIndices.length - 1;
+      if (isLastQuestion && !isTopicSubmitted() && state.filteredIndices.length > 0) {
+        document.getElementById('submit-exam-btn').click();
+      } else {
+        goToNextQuestion();
+      }
+    });
+
+    // Cử chỉ vuốt ngang (Touch Swipe) trên thẻ câu hỏi để chuyển câu
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const questionCardEl = document.getElementById('question-card');
+
+    questionCardEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    questionCardEl.addEventListener('touchend', (e) => {
+      if (e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      // Chỉ nhận diện vuốt ngang rõ rệt (> 60px và lệch ngang lớn hơn lệch dọc 1.6 lần)
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        if (dx < 0) {
+          goToNextQuestion();
+        } else {
+          goToPrevQuestion();
+        }
+      }
+    }, { passive: true });
+
+    // Nộp bài & Chấm điểm
+    document.getElementById('submit-exam-btn').addEventListener('click', () => {
+      closeMobileDrawer();
+      if (isTopicSubmitted()) {
+        document.getElementById('show-all-from-banner-btn').classList.add('hidden');
+        document.getElementById('review-wrong-btn').classList.remove('hidden');
+        buildActiveQuestions({ resetTopicAnswers: true });
+        showToast('Đã tạo lượt làm bài mới cho chuyên đề!', 'info');
+        return;
+      }
+
+      let answeredCount = 0;
+      state.activeQuestions.forEach(q => {
+        if (state.userAnswers[q.id] !== undefined) answeredCount++;
+      });
+      const total = state.activeQuestions.length;
+      const remaining = total - answeredCount;
+
+      const msg = remaining > 0
+        ? `Bạn mới hoàn thành ${answeredCount}/${total} câu (còn ${remaining} câu chưa chọn). Bạn có chắc chắn muốn nộp bài ngay bây giờ?`
+        : `Bạn đã hoàn thành tất cả ${total} câu hỏi của chuyên đề. Xác nhận nộp bài để xem điểm thang 10 và lời giải chi tiết?`;
+
+      openConfirmModal({
+        title: 'Nộp bài & Chấm điểm?',
+        message: msg,
+        confirmText: 'Nộp bài ngay',
+        onConfirm: gradeAndSubmitExam
+      });
+    });
+
+    // Bottom Sheet Bảng câu hỏi trên Mobile
+    document.getElementById('mobile-drawer-open-btn').addEventListener('click', openMobileDrawer);
+    document.getElementById('mobile-drawer-close-btn').addEventListener('click', closeMobileDrawer);
+    document.getElementById('bottom-sheet-handle').addEventListener('click', closeMobileDrawer);
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeMobileDrawer);
+
+    // Phím tắt bàn phím (Mũi tên trái/phải và phím số 1-4)
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('confirm-modal').classList.contains('hidden')) return;
+
+      if (e.key === 'ArrowLeft') {
+        goToPrevQuestion();
+      } else if (e.key === 'ArrowRight') {
+        goToNextQuestion();
+      } else if (['1', '2', '3', '4'].includes(e.key)) {
+        const optIndex = parseInt(e.key, 10) - 1;
+        const buttons = document.getElementById('options-container').querySelectorAll('button');
+        if (buttons[optIndex]) {
+          buttons[optIndex].click();
+        }
+      }
+    });
+
+    // Xuất file HTML offline độc lập (kèm đầy đủ 105 câu hỏi & giao diện mobile-first)
+    function exportOfflineHtmlFile() {
+      try {
+        closeMobileToolsMenu();
+        closeMobileDrawer();
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Trac_Nghiem_Lich_Su_Dang_Chuong_2_va_3_105_Cau.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Đã tải xuống file HTML trọn bộ 105 câu hỏi để học offline!', 'success');
+      } catch (err) {
+        showToast('Không thể tải file trực tiếp trong khung xem trước này. Hãy lưu mã nguồn thành file .html.', 'warning');
+      }
+    }
+
+    document.getElementById('export-html-btn').addEventListener('click', exportOfflineHtmlFile);
+    document.getElementById('export-html-mobile-btn').addEventListener('click', exportOfflineHtmlFile);
+
+    // Khởi chạy ứng dụng khi tải trang xong
+    window.addEventListener('DOMContentLoaded', () => {
+      buildActiveQuestions({ resetTopicAnswers: true });
+    });
+  </script>
+</body>
+</html>
